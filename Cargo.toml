@@ -1,0 +1,10 @@
+[package]
+name = "dressing_helper"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+serde = "1.0.229"
+serde_json = "1.0"
+serde_derive = "1.0.229"
+rand = "0.10.2"
