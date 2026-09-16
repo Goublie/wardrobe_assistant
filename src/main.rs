@@ -1,3 +1,4 @@
+use rand::seq::index;
 use serde_derive::Deserialize;
 use serde_json::from_reader;
 
@@ -24,7 +25,7 @@ enum Couleur{
 }
 */
 
-#[derive(Deserialize, Debug)]
+#[derive(Deserialize, Debug, Clone)]
 struct Vetement{
     chemin_image  : PathBuf
     //saison      : Saison,
@@ -60,12 +61,19 @@ fn main() -> Result<(), slint::PlatformError>{
     let app = ecran::new()?;
 
     //AFFICHAGE D'UNE IMAGE
-    let chemin = &vetements[0].chemin_image;
-    let image = slint::Image::load_from_path(chemin).unwrap();
-    app.set_image_haut(image);
+    let liste_pour_closure = vetements.clone();
 
+    let app_weak = app.as_weak();
 
+    app.on_change_haut(move || {
+        let app_reelle = app_weak.unwrap();
+
+        let index = random_range(0..liste_pour_closure.len());
+        let chemin = liste_pour_closure[index].chemin_image.as_path();
+        let img = Image::load_from_path(chemin).unwrap();
+
+        app_reelle.set_image_haut(img);
+    });
 
     app.run()
-
 }
