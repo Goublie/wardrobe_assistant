@@ -1,0 +1,83 @@
+component bouton_skip inherits Rectangle{
+    callback clicked;
+
+    width: 142px;
+    height: 136px;
+    background: transparent;
+
+    Path {
+        width: 142px;
+        height: 136px;
+        commands: "M71.5947 1L140.564 68L71.5947 135H2.46484L70.6973 68.7168L71.4355 68L70.6973 67.2832L2.46484 1H71.5947Z";
+        fill: #540a53;
+        stroke: #ff04e2;
+        stroke-width: 2px;
+    }
+
+    touch := TouchArea {
+        width: 100%;
+        height: 100%;
+        clicked => { root.clicked(); }
+    }
+}
+
+export component ecran inherits Window {
+    width: 800px;
+    height: 480px;
+    background: #e4a1ea;
+    
+    in property <image> image_haut;
+    in property <image> image_bas;
+
+    callback change_haut();
+    callback change_bas();
+
+    Image {
+        x: 300px; y: 40px; width: 200px; height: 180px;
+        source: root.image_haut;
+    }
+
+    Image {
+        x: 300px; y: 260px; width: 200px; height: 180px;
+        source: root.image_bas;
+    }
+
+    haut_droit := bouton-skip{
+        x: 590px;
+        y: 75px;
+        
+        clicked => {
+            root.change_haut();
+        }
+    }
+
+    haut_gauche := bouton-skip{
+        x: 110px;
+        y: 75px;
+        transform-rotation: 180deg;
+
+        clicked => {
+            root.change_haut();
+        }
+    }
+
+    bas_droit := bouton-skip{
+        x: 590px;
+        y: 300px;
+        
+        clicked => {
+            root.change_bas();
+        }
+    }
+
+    bas_gauche := bouton-skip{
+        x: 110px;
+        y: 300px;
+        transform-rotation: 180deg;
+
+        clicked => {
+            root.change_bas();
+        }
+    }
+
+}

@@ -1,8 +1,13 @@
 use serde_derive::Deserialize;
-use serde_json::*;
+use serde_json::from_reader;
+
 use std::fs::File;
 use std::io::BufReader;
 use std::path::PathBuf;
+
+slint::include_modules!();
+use slint::*;
+
 use rand::*;
 
 /*enum Saison{
@@ -40,8 +45,9 @@ fn load_dressing(chemin : PathBuf) -> Vec<Vetement>{
     vetements
 }
 
-fn main() {
-    let path = PathBuf::from(r"./vetements.json");
+fn main() -> Result<(), slint::PlatformError>{
+    //CHARGEMENT JSON
+    let path = PathBuf::from(r"./vetements_exemple.json");
     let vetements : Vec<Vetement> = load_dressing(path);
 
     let a = random_range(0..vetements.len());
@@ -49,4 +55,17 @@ fn main() {
 
     println!("{}", vetements[a].chemin_image.display());
     println!("{}", vetements[b].chemin_image.display());
+
+    // FIN CHARGEMENT JSON
+    let app = ecran::new()?;
+
+    //AFFICHAGE D'UNE IMAGE
+    let chemin = &vetements[0].chemin_image;
+    let image = slint::Image::load_from_path(chemin).unwrap();
+    app.set_image_haut(image);
+
+
+
+    app.run()
+
 }
