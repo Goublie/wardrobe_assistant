@@ -1,0 +1,34 @@
+import { palette } from "palette.slint";
+
+export component Bouton inherits Rectangle {
+    in-out property <string> texte: "DRESS ME";
+    callback clicked;
+    
+    width: 220px;
+    height: 60px;
+    
+    border-radius: self.height / 2; 
+
+    background: touch.pressed ? palette.color1.darker(0.1) : palette.color1;
+    
+    border-width: 3px;
+    clip: false;
+    border-color: palette.color2;
+
+    Text {
+        text: root.texte;
+        // Le texte en Misty Rose clair pour bien contraster avec le fond fuchsia
+        color: palette.color3; 
+        font-size: 22px;
+        font-weight: 800; // Gras pour le côté assumé
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        //font-family: "Jua";
+    }
+
+    touch := TouchArea {
+        width: 100%;
+        height: 100%;
+        clicked => { root.clicked(); }
+    }
+}
