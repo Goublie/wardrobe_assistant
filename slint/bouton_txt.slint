@@ -8,22 +8,19 @@ export component Bouton inherits Rectangle {
     height: 60px;
     
     border-radius: self.height / 2; 
+    border-width: 3px;
 
     background: touch.pressed ? palette.color1.darker(0.1) : palette.color1;
-    
-    border-width: 3px;
-    clip: false;
     border-color: palette.color2;
 
     Text {
         text: root.texte;
-        // Le texte en Misty Rose clair pour bien contraster avec le fond fuchsia
-        color: palette.color3; 
+        color: palette.color3;
+
         font-size: 22px;
-        font-weight: 800; // Gras pour le côté assumé
+        font-weight: 800;
         horizontal-alignment: center;
         vertical-alignment: center;
-        //font-family: "Jua";
     }
 
     touch := TouchArea {
