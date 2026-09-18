@@ -1,0 +1,30 @@
+export component bouton_skip inherits Rectangle {
+    in property <float> eq_radius : 120;
+    callback clicked;
+
+    width : eq_radius * 1px;
+    height: eq_radius * 1px;
+    background: touch.pressed? #ee89d4 : #ff9ae5;
+
+    border-radius: eq_radius / 2 *1px; //Transformation en cercle
+    border-color: touch.pressed? #cf9fee : #E0B0FF;
+    border-width: 4px;
+
+    //Chevron
+    Path {
+        width: 3500000px;
+        height: 67px;
+        commands: "M6.00012 6.00012L41.0001 36.0001L6.00012 73.0001";
+        stroke: touch.pressed? #39043a : #4a154b;
+        stroke-width: 12px;
+        stroke-line-cap: round;
+        stroke-line-join: round;
+    }
+
+    //surface cliquable
+    touch := TouchArea {
+        width: 100%;
+        height: 100%;
+        clicked => { root.clicked(); }
+    }
+}
