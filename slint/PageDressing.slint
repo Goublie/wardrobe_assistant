@@ -1,31 +1,24 @@
-component bouton_skip inherits Rectangle{
-    callback clicked;
+import { palette } from "palette.slint";
+import { Bouton } from "bouton_txt.slint";
+import { bouton_skip } from "bouton_skip.slint";
 
-    width: 142px;
-    height: 136px;
-    background: transparent;
-
-    Path {
-        width: 142px;
-        height: 136px;
-        commands: "M71.5947 1L140.564 68L71.5947 135H2.46484L70.6973 68.7168L71.4355 68L70.6973 67.2832L2.46484 1H71.5947Z";
-        fill: #540a53;
-        stroke: #ff04e2;
-        stroke-width: 2px;
-    }
-
-    touch := TouchArea {
-        width: 100%;
-        height: 100%;
-        clicked => { root.clicked(); }
-    }
-}
-
-export component ecran inherits Window {
+export component PageDressing inherits Rectangle {
     width: 800px;
     height: 480px;
-    background: #e4a1ea;
+
+    callback clic_accueil();
+
+    background: palette.background;
     
+    bouton_retour := Bouton {
+        x: 560px;
+        y: 400px;
+
+        TouchArea {
+            clicked => {root.clic_accueil();}
+        }
+    }
+
     in property <image> image_haut;
     in property <image> image_bas;
 

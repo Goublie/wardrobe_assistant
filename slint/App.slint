@@ -1,0 +1,23 @@
+import { PageAccueil } from "PageAccueil.slint";
+import { PageDressing } from "PageDressing.slint";
+
+enum Ecran {accueil, dressing }
+
+export component App inherits Window{
+    width  : 800px;
+    height : 480px;
+
+    in-out property <Ecran> page : dressing;
+
+    if (root.page == accueil) : PageAccueil{
+        clic_dressing => {
+            root.page = dressing;
+        }
+    }
+
+    if (root.page == dressing) : PageDressing{
+        clic_accueil => {
+            root.page = accueil;
+        }
+    }
+}
