@@ -1,0 +1,50 @@
+import { style } from "style.slint";
+import { Bouton } from "bouton_txt.slint";
+import { bouton_skip } from "bouton_skip.slint";
+
+export component PageEdit inherits Rectangle {
+    in-out property <bool> mode_edition : false;
+    
+    width: style.WIDTH;
+    height: style.HEIGHT;
+
+    callback clic_accueil();
+    callback clic_valider();
+
+    carrousel := Rectangle {
+        opacity: root.mode_edition ? 0.0 : 1.0;
+
+        bouton_skip {
+            actif: !root.mode_edition;
+            x: 40px;
+        }
+
+        bouton_skip {
+            actif: !root.mode_edition;
+            x: 650px;
+        }
+    }
+    Bouton {
+        x: 10px;
+        y: 400px;
+
+        texte: "Accueil";
+
+        clicked => {
+            clic_accueil();
+        }
+    }
+
+    validation := Bouton {
+        x: 550px;
+        y: 400px;
+
+        texte: "Valider";
+
+        clicked => {
+            clic_valider();
+            mode_edition = true;
+        }
+    }
+
+}

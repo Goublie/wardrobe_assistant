@@ -1,4 +1,4 @@
-import { palette } from "palette.slint";
+import { style } from "style.slint";
 
 export component Bouton inherits Rectangle {
     in-out property <string> texte: "DRESS ME";
@@ -10,12 +10,12 @@ export component Bouton inherits Rectangle {
     border-radius: self.height / 2; 
     border-width: 3px;
 
-    background: touch.pressed ? palette.color1.darker(0.1) : palette.color1;
-    border-color: palette.color2;
+    background: touch.pressed ? style.color1.darker(0.1) : style.color1;
+    border-color: style.color2;
 
     Text {
         text: root.texte;
-        color: palette.color3;
+        color: style.color3;
 
         font-size: 22px;
         font-weight: 800;

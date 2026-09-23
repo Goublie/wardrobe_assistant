@@ -1,4 +1,4 @@
-import { palette } from "palette.slint";
+import { style } from "style.slint";
 import { Bouton } from "bouton_txt.slint";
 import { bouton_skip } from "bouton_skip.slint";
 
@@ -8,7 +8,7 @@ export component PageDressing inherits Rectangle {
 
     callback clic_accueil();
 
-    background: palette.background;
+    background: style.background;
     
     bouton_retour := Bouton {
         x: 560px;

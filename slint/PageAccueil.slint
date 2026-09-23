@@ -1,4 +1,4 @@
-import { palette } from "palette.slint";
+import { style } from "style.slint";
 import { Bouton } from "bouton_txt.slint";
 
 export component PageAccueil inherits Rectangle {
@@ -9,7 +9,7 @@ export component PageAccueil inherits Rectangle {
     callback clic_edit();
     callback clic_laver();
     
-    background: palette.background;
+    background: style.background;
 
     Text {
         text: "Prête à slay ?";

@@ -1,21 +1,32 @@
 import { PageAccueil } from "PageAccueil.slint";
 import { PageDressing } from "PageDressing.slint";
+import { PageEdit } from "PageEdit.slint";
 
-enum Ecran {accueil, dressing }
+enum Ecran {accueil, dressing, edit }
 
 export component App inherits Window{
     width  : 800px;
     height : 480px;
 
-    in-out property <Ecran> page : dressing;
+    in-out property <Ecran> page : accueil;
 
     if (root.page == accueil) : PageAccueil{
         clic_dressing => {
             root.page = dressing;
         }
+
+        clic_edit => {
+            root.page = edit;
+        }
     }
 
     if (root.page == dressing) : PageDressing{
+        clic_accueil => {
+            root.page = accueil;
+        }
+    }
+
+    if (root.page == edit) : PageEdit{
         clic_accueil => {
             root.page = accueil;
         }
