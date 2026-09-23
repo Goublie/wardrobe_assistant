@@ -8,23 +8,107 @@ export component PageEdit inherits Rectangle {
     width: style.WIDTH;
     height: style.HEIGHT;
 
+    in property <[color]> liste_vetements: [red,blue,green];
+    in-out property <int> index_actuel: 0;
+    
+    callback ouvrir_edition();
+
     callback clic_accueil();
     callback clic_valider();
 
-    carrousel := Rectangle {
-        opacity: root.mode_edition ? 0.0 : 1.0;
+    
+    /* dans edition : 
+    - valider           V
+    - accueil           V
+    - photo du milieu   
+    - boutons carroussel
+    */
 
-        bouton_skip {
-            actif: !root.mode_edition;
-            x: 40px;
+    if (root.mode_edition) : 
+    edition := Rectangle {
+
+        validation := Bouton {
+            x: 550px;
+            y: 400px;
+            
+            texte: "Valider";
+
+            clicked => {
+                clic_valider();
+            }
         }
 
-        bouton_skip {
-            actif: !root.mode_edition;
-            x: 650px;
+        //A remplacer par une image
+        Rectangle {
+            width: 10px;
+            height: 10px;
+            background: liste_vetements[index_actuel];
         }
     }
-    Bouton {
+
+    /* dans carrousel :
+        - skip gauche   V
+        - skip droit    V
+        - caroussel
+        - accueil       V
+
+    */
+
+    if (!root.mode_edition) : 
+    conteneur := Rectangle {
+        caroussel := Rectangle{
+            height:250px;
+
+            y : 50px;
+
+            opacity: root.mode_edition? 0.0 : 1.0;
+        
+            for vetement[i] in root.liste_vetements : Rectangle {
+                background: liste_vetements[i];
+                
+                // Positionnement dynamique
+                x: 280px + (i - root.index_actuel) * 260px; 
+                y: 30px;
+                animate x { duration: 350ms; easing: ease-in-out; }
+
+                // La zone de clic simple
+                TouchArea {
+                    clicked => {
+                        if (i == root.index_actuel) {
+                            // Si c'est l'image centrale -> on modifie le vêtement
+                            root.ouvrir_edition();
+                            root.mode_edition = true;
+                        } else {
+                            // Si c'est une image sur le côté -> on la centre
+                            root.index_actuel = i;
+                            root.ouvrir_edition();
+                            root.mode_edition = true;
+                        }
+                    }
+                }
+            }
+
+        bouton_skip {
+            x: 40px;
+            transform-rotation: 180deg;
+
+            clicked => {
+                root.index_actuel -= 1
+            }
+        }
+
+        bouton_skip {
+
+            x: 650px;
+            clicked => {
+                root.index_actuel += 1;
+            }
+        }
+    }
+    }
+
+    //ACCUEIL AFFICHE TOUT LE TEMPS
+    accueil := Bouton {
         x: 10px;
         y: 400px;
 
@@ -34,17 +118,4 @@ export component PageEdit inherits Rectangle {
             clic_accueil();
         }
     }
-
-    validation := Bouton {
-        x: 550px;
-        y: 400px;
-
-        texte: "Valider";
-
-        clicked => {
-            clic_valider();
-            mode_edition = true;
-        }
-    }
-
 }
