@@ -1,8 +1,12 @@
-use serde_derive::Deserialize;
-use serde_json::*;
-use std::fs::File;
-use std::io::BufReader;
+mod vetement;
+mod loader;
+
+use loader::load_dressing;
+
+slint::include_modules!();
+
 use std::path::PathBuf;
+use slint::*;
 use rand::*;
 
 /*enum Saison{
@@ -19,34 +23,42 @@ enum Couleur{
 }
 */
 
-#[derive(Deserialize, Debug)]
-struct Vetement{
-    chemin_image  : PathBuf
-    //saison      : Saison,
-    //couleurs    : Vec<Couleur>,
-    //image       : IMG
-    //type        : haut ou bas
-    
-}
+fn main() -> Result<(), slint::PlatformError>{
+    //CHARGEMENT JSON
+    let path = PathBuf::from(r"./vetements_exemple.json");
+    let vetements = load_dressing(path);
 
-fn load_dressing(chemin : PathBuf) -> Vec<Vetement>{
-    let fichier = File::open(chemin).expect("Erreur, fichier introuvable");
-    let lecteur = BufReader::new(fichier);
+    // FIN CHARGEMENT JSON
+    let app = App::new()?;
 
-    let mut vetements:Vec<Vetement> = Vec::new();
-    
-    vetements = from_reader(lecteur).expect("Erreur de format");
+    //AFFICHAGE D'UNE IMAGE
+    let liste_pour_closure = vetements.clone();
 
-    vetements
-}
+    let app_weak = app.as_weak();
 
-fn main() {
-    let path = PathBuf::from(r"./vetements.json");
-    let vetements : Vec<Vetement> = load_dressing(path);
+    app.on_change_haut(move || {
+        let app_reelle = app_weak.unwrap();
 
-    let a = random_range(0..vetements.len());
-    let b = random_range(0..vetements.len());
+        let index = random_range(0..liste_pour_closure.len());
+        let chemin = liste_pour_closure[index].chemin_image.as_path();
+        let img = Image::load_from_path(chemin).unwrap();
 
-    println!("{}", vetements[a].chemin_image.display());
-    println!("{}", vetements[b].chemin_image.display());
+        app_reelle.set_image_haut(img);
+    });
+
+    let liste_pour_closure = vetements.clone();
+
+    let app_weak = app.as_weak();
+
+    app.on_change_bas(move || {
+        let app_reelle = app_weak.unwrap();
+
+        let index = random_range(0..liste_pour_closure.len());
+        let chemin = liste_pour_closure[index].chemin_image.as_path();
+        let img = Image::load_from_path(chemin).unwrap();
+
+        app_reelle.set_image_bas(img);
+    });
+
+    app.run()
 }

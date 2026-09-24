@@ -1,0 +1,156 @@
+import { style } from "style.slint";
+import { Bouton } from "bouton_txt.slint";
+import { bouton_skip } from "bouton_skip.slint";
+import { bouton_carrousel } from "bouton_carrousel.slint";
+
+export component PageEdit inherits Rectangle {
+    in-out property <bool> mode_edition : false;
+    
+    background: style.background;
+
+    width: style.WIDTH;
+    height: style.HEIGHT;
+
+    in property <[image]> liste_vetements ;
+    in-out property <int> index_actuel: 0;
+    
+    callback ouvrir_edition();
+
+    callback clic_accueil();
+    callback clic_valider();
+
+    
+    /* dans edition : 
+    - valider               V
+    - accueil               V
+    - photo du milieu       V
+    - boutons carroussel    V
+    */
+
+    if (root.mode_edition) : 
+    edition := Rectangle {
+
+        VerticalLayout {
+            x: 40px;
+            y: 50px;
+
+            width: 200px;
+            height: 200px;
+            
+            spacing: 40px;
+
+            couleur := bouton-carrousel {}
+            saison := bouton-carrousel{}
+        }
+
+        VerticalLayout {
+            x: 560px;
+            y: 50px;
+
+            width: 200px;
+            height: 200px;
+            
+            spacing: 40px;
+
+            couleura := bouton-carrousel {}
+            saison4 := bouton-carrousel{}
+        }
+
+        validation := Bouton {
+            x: 550px;
+            y: 400px;
+            
+            texte: "Valider";
+
+            clicked => {
+                clic_valider();
+            }
+        }
+
+
+        Image {
+            source : liste_vetements[index_actuel];
+        }
+        //A remplacer par une image
+        /*Rectangle {
+            width: 200px;
+            height: 260px;
+            : liste_vetements[index_actuel];
+        }*/
+    }
+
+    /* dans carrousel :
+        - skip gauche   V
+        - skip droit    V
+        - caroussel     V
+        - accueil       V
+
+    */
+
+    if (!root.mode_edition) : 
+    conteneur := Rectangle {
+        caroussel := Rectangle{
+            height:250px;
+
+            y : 50px;
+
+            opacity: root.mode_edition? 0.0 : 1.0;
+        
+            for vetement[i] in root.liste_vetements : Rectangle {
+                Image {
+                    source: vetement;
+                }
+                
+                // Positionnement dynamique
+                x: 280px + (i - root.index_actuel) * 260px; 
+                y: 30px;
+                animate x { duration: 350ms; easing: ease-in-out; }
+
+                // La zone de clic simple
+                TouchArea {
+                    clicked => {
+                        if (i == root.index_actuel) {
+                            // Si c'est l'image centrale -> on modifie le vêtement
+                            root.ouvrir_edition();
+                            root.mode_edition = true;
+                        } else {
+                            // Si c'est une image sur le côté -> on la centre
+                            root.index_actuel = i;
+                            root.ouvrir_edition();
+                            root.mode_edition = true;
+                        }
+                    }
+                }
+            }
+
+        bouton_skip {
+            x: 40px;
+            transform-rotation: 180deg;
+
+            clicked => {
+                root.index_actuel -= 1
+            }
+        }
+
+        bouton_skip {
+
+            x: 650px;
+            clicked => {
+                root.index_actuel += 1;
+            }
+        }
+    }
+    }
+
+    //ACCUEIL AFFICHE TOUT LE TEMPS
+    accueil := Bouton {
+        x: 10px;
+        y: 400px;
+
+        texte: "Accueil";
+
+        clicked => {
+            clic_accueil();
+        }
+    }
+}

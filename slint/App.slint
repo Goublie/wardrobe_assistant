@@ -1,0 +1,49 @@
+import { PageAccueil } from "PageAccueil.slint";
+import { PageDressing } from "PageDressing.slint";
+import { PageEdit } from "PageEdit.slint";
+import { style } from "style.slint";
+
+enum Ecran {accueil, dressing, edit }
+
+export component App inherits Window{
+    width  : style.WIDTH;
+    height : style.HEIGHT;
+
+    in-out property <Ecran> page : Ecran.accueil;
+
+    //CALL BACK
+
+    in property <image> image_haut;
+    in property <image> image_bas;
+
+    callback change_bas();
+    callback change_haut();
+
+    if (root.page == Ecran.accueil) : PageAccueil{
+        clic_dressing => {
+            root.page = Ecran.dressing;
+        }
+
+        clic_edit => {
+            root.page = Ecran.edit;
+        }
+    }
+
+    if (root.page == Ecran.dressing) : PageDressing{
+        change_bas  => { root.change_bas()  }
+        change_haut => { root.change_haut() }
+
+        image_bas: root.image_bas;
+        image_haut: root.image_haut;
+
+        clic_accueil => {
+            root.page = Ecran.accueil;
+            }
+    }
+
+    if (root.page == Ecran.edit) : PageEdit{
+        clic_accueil => {
+            root.page = Ecran.accueil;
+        }
+    }
+}
