@@ -29,7 +29,7 @@ fn main() -> Result<(), slint::PlatformError>{
     let vetements = load_dressing(path);
 
     // FIN CHARGEMENT JSON
-    let app = ecran::new()?;
+    let app = App::new()?;
 
     //AFFICHAGE D'UNE IMAGE
     let liste_pour_closure = vetements.clone();

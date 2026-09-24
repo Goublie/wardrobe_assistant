@@ -1,3 +1,3 @@
 fn main(){
-    slint_build::compile("slint/dressing.slint").unwrap();
+    slint_build::compile("slint/App.slint").unwrap();
 }
