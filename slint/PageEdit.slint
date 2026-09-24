@@ -11,7 +11,7 @@ export component PageEdit inherits Rectangle {
     width: style.WIDTH;
     height: style.HEIGHT;
 
-    in property <[color]> liste_vetements: [red,blue,green];
+    in property <[image]> liste_vetements ;
     in-out property <int> index_actuel: 0;
     
     callback ouvrir_edition();
@@ -67,12 +67,16 @@ export component PageEdit inherits Rectangle {
             }
         }
 
+
+        Image {
+            source : liste_vetements[index_actuel];
+        }
         //A remplacer par une image
-        Rectangle {
+        /*Rectangle {
             width: 200px;
             height: 260px;
-            background: liste_vetements[index_actuel];
-        }
+            : liste_vetements[index_actuel];
+        }*/
     }
 
     /* dans carrousel :
@@ -93,7 +97,9 @@ export component PageEdit inherits Rectangle {
             opacity: root.mode_edition? 0.0 : 1.0;
         
             for vetement[i] in root.liste_vetements : Rectangle {
-                background: liste_vetements[i];
+                Image {
+                    source: vetement;
+                }
                 
                 // Positionnement dynamique
                 x: 280px + (i - root.index_actuel) * 260px; 
