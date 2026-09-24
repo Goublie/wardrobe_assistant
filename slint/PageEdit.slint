@@ -69,14 +69,10 @@ export component PageEdit inherits Rectangle {
 
 
         Image {
+            width: 260px;
+            height: 200px;
             source : liste_vetements[index_actuel];
         }
-        //A remplacer par une image
-        /*Rectangle {
-            width: 200px;
-            height: 260px;
-            : liste_vetements[index_actuel];
-        }*/
     }
 
     /* dans carrousel :
@@ -98,6 +94,8 @@ export component PageEdit inherits Rectangle {
         
             for vetement[i] in root.liste_vetements : Rectangle {
                 Image {
+                    height: 260px;
+                    width: 200px;
                     source: vetement;
                 }
                 
