@@ -1,10 +1,13 @@
 import { style } from "style.slint";
 import { Bouton } from "bouton_txt.slint";
 import { bouton_skip } from "bouton_skip.slint";
+import { bouton_carrousel } from "bouton_carrousel.slint";
 
 export component PageEdit inherits Rectangle {
     in-out property <bool> mode_edition : false;
     
+    background: style.background;
+
     width: style.WIDTH;
     height: style.HEIGHT;
 
@@ -18,14 +21,40 @@ export component PageEdit inherits Rectangle {
 
     
     /* dans edition : 
-    - valider           V
-    - accueil           V
-    - photo du milieu   
-    - boutons carroussel
+    - valider               V
+    - accueil               V
+    - photo du milieu       V
+    - boutons carroussel    V
     */
 
     if (root.mode_edition) : 
     edition := Rectangle {
+
+        VerticalLayout {
+            x: 40px;
+            y: 50px;
+
+            width: 200px;
+            height: 200px;
+            
+            spacing: 40px;
+
+            couleur := bouton-carrousel {}
+            saison := bouton-carrousel{}
+        }
+
+        VerticalLayout {
+            x: 560px;
+            y: 50px;
+
+            width: 200px;
+            height: 200px;
+            
+            spacing: 40px;
+
+            couleura := bouton-carrousel {}
+            saison4 := bouton-carrousel{}
+        }
 
         validation := Bouton {
             x: 550px;
@@ -40,8 +69,8 @@ export component PageEdit inherits Rectangle {
 
         //A remplacer par une image
         Rectangle {
-            width: 10px;
-            height: 10px;
+            width: 200px;
+            height: 260px;
             background: liste_vetements[index_actuel];
         }
     }
@@ -49,7 +78,7 @@ export component PageEdit inherits Rectangle {
     /* dans carrousel :
         - skip gauche   V
         - skip droit    V
-        - caroussel
+        - caroussel     V
         - accueil       V
 
     */

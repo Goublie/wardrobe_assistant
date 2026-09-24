@@ -1,12 +1,13 @@
 import { PageAccueil } from "PageAccueil.slint";
 import { PageDressing } from "PageDressing.slint";
 import { PageEdit } from "PageEdit.slint";
+import { style } from "style.slint";
 
 enum Ecran {accueil, dressing, edit }
 
 export component App inherits Window{
-    width  : 800px;
-    height : 480px;
+    width  : style.WIDTH;
+    height : style.HEIGHT;
 
     in-out property <Ecran> page : accueil;
 
