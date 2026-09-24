@@ -7,6 +7,7 @@ slint::include_modules!();
 
 use std::path::PathBuf;
 use slint::*;
+use slint::{ModelRc, VecModel, SharedString};
 use rand::*;
 
 /*enum Saison{
@@ -31,6 +32,9 @@ fn main() -> Result<(), slint::PlatformError>{
     // FIN CHARGEMENT JSON
     let app = App::new()?;
 
+    //////////////////////
+    // PAGE DE DRESSING //
+    //////////////////////
     //AFFICHAGE D'UNE IMAGE
     let liste_pour_closure = vetements.clone();
 
@@ -59,6 +63,16 @@ fn main() -> Result<(), slint::PlatformError>{
 
         app_reelle.set_image_bas(img);
     });
+
+    ///////////////////////
+    //   PAGE DE CARAC   //
+    ///////////////////////
+    let chemins_vetement : Vec<Image> = vetements.iter()
+    .map(|v| Image::load_from_path(v.chemin_image.as_path()).unwrap())
+    .collect();
+
+    let model = ModelRc::new(VecModel::from(chemins_vetement));
+    app.set_liste_vetements(model.into());
 
     app.run()
 }
