@@ -11,13 +11,17 @@ export component App inherits Window{
 
     in-out property <Ecran> page : Ecran.accueil;
 
-    //CALL BACK
-
+    //PROPERTY PARTAGES
     in property <image> image_haut;
     in property <image> image_bas;
+    
+    in property <[image]> liste_vetements;
 
+    //CALL BACK
     callback change_bas();
     callback change_haut();
+
+    callback clic_valider();
 
     if (root.page == Ecran.accueil) : PageAccueil{
         clic_dressing => {
@@ -42,8 +46,14 @@ export component App inherits Window{
     }
 
     if (root.page == Ecran.edit) : PageEdit{
+        liste_vetements: root.liste_vetements;
+
         clic_accueil => {
             root.page = Ecran.accueil;
+        }
+
+        clic_valider => {
+            root.clic_valider();
         }
     }
 }
