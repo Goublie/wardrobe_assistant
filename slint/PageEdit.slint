@@ -2,6 +2,8 @@ import { style } from "style.slint";
 import { Bouton } from "bouton_txt.slint";
 import { bouton_skip } from "bouton_skip.slint";
 import { bouton_carrousel } from "bouton_carrousel.slint";
+import { VetementUI } from "vetement.slint";
+
 
 export component PageEdit inherits Rectangle {
     in-out property <bool> mode_edition : false;
@@ -11,9 +13,10 @@ export component PageEdit inherits Rectangle {
     width: style.WIDTH;
     height: style.HEIGHT;
 
-    in property <[image]> liste_vetements ;
+    in property <[VetementUI]> liste_vetements ;
     in-out property <int> index_actuel: 0;
-    
+    in property <VetementUI> vetement;
+
     callback ouvrir_edition();
 
     callback clic_accueil();
@@ -71,7 +74,7 @@ export component PageEdit inherits Rectangle {
         Image {
             width: 260px;
             height: 200px;
-            source : liste_vetements[index_actuel];
+            source : liste_vetements[index_actuel].image;
         }
     }
 
@@ -96,7 +99,7 @@ export component PageEdit inherits Rectangle {
                 Image {
                     height: 260px;
                     width: 200px;
-                    source: vetement;
+                    source: vetement.image;
                 }
                 
                 // Positionnement dynamique

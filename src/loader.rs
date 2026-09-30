@@ -3,15 +3,22 @@ use std::io::BufReader;
 use std::path::PathBuf;
 use serde_json::from_reader;
 
-use crate::vetement::Vetement;
+use crate::vetement::{Vetement, VetementAsTxt};
 
 pub fn load_dressing(chemin : PathBuf) -> Vec<Vetement>{
     let fichier = File::open(chemin).expect("Erreur, fichier introuvable");
     let lecteur = BufReader::new(fichier);
 
-    let vetements:Vec<Vetement>;
+    let mut vetements : Vec<Vetement> = vec![];
     
-    vetements = from_reader(lecteur).expect("Erreur de format");
+    let vetements_manifeste : Vec<VetementAsTxt>;
+
+    vetements_manifeste = from_reader(lecteur).expect("Erreur de format");
+
+    for manifeste in vetements_manifeste.into_iter(){
+        let v : Vetement = Vetement::from_manifeste(manifeste);
+        vetements.push(v);
+    }
 
     vetements
 }

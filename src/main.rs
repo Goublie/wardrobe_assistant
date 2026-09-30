@@ -1,28 +1,76 @@
 mod vetement;
 mod loader;
 
+use vetement::*;
 use loader::load_dressing;
 
 slint::include_modules!();
 
+impl From<&Vetement> for VetementUI{
+    fn from(v: &Vetement) -> Self {
+        VetementUI {
+            image           : v.image.clone(),
+            classe_vetement : match v.attributs.classe_vetement {
+                ClasseVetement::Bas => ClasseVetementUI::Bas,
+                ClasseVetement::Chaussures=>ClasseVetementUI::Chaussures,
+                ClasseVetement::Complet=>ClasseVetementUI::Complet,
+                ClasseVetement::Haut=>ClasseVetementUI::Haut,
+            },
+            couleurs : { 
+                let coul : Vec<CouleurUI> = v.attributs.couleurs.iter()
+                    .map(|c| 
+                        match c {
+                            Couleur::Beige  => CouleurUI::Beige,
+                            Couleur::Bleu   => CouleurUI::Bleu,
+                            Couleur::Brun   => CouleurUI::Brun,
+                            Couleur::Jaune  => CouleurUI::Jaune,
+                            Couleur::Orange => CouleurUI::Orange,
+                            Couleur::Rose   => CouleurUI::Rose,
+                            Couleur::Rouge  => CouleurUI::Rouge,
+                            Couleur::Vert   => CouleurUI::Vert,
+                            Couleur::Violet => CouleurUI::Violet,                        
+                        }
+                    )
+                .collect();
+
+                ModelRc::new(VecModel::from(coul))
+            },
+            saison          : { 
+                let sai : Vec<SaisonUI> = v.attributs.saison.iter()
+                    .map(|s|
+                        match s {
+                            Saison::Automne     => SaisonUI::Automne,
+                            Saison::Ete         => SaisonUI::Ete,
+                            Saison::Hiver       => SaisonUI::Hiver,
+                            Saison::Printemps   => SaisonUI::Printemps,
+                        }
+                    )
+                .collect();
+
+                ModelRc::new(VecModel::from(sai))
+            },
+            style           :  {
+                let sty : Vec<StyleUI> = v.attributs.style.iter()
+                .map(|st|
+                    match st {
+                        Style::Chic     => StyleUI::Chic,
+                        Style::Chill    => StyleUI::Chill,
+                        Style::Comfy    => StyleUI::Comfy,
+                        Style::Sport    => StyleUI::Sport,
+                    }
+                )
+                .collect();
+
+                ModelRc::new(VecModel::from(sty))
+            }
+        }
+    }
+}
+
 use std::path::PathBuf;
 use slint::*;
-use slint::{ModelRc, VecModel, SharedString};
+use slint::{ModelRc, VecModel};
 use rand::*;
-
-/*enum Saison{
-    Printemps,
-    Ete,
-    Automne,
-    Hiver
-}
-
-enum Couleur{
-    Blanc,
-    Noir,
-    Rouge
-}
-*/
 
 fn main() -> Result<(), slint::PlatformError>{
     //CHARGEMENT JSON
@@ -42,12 +90,11 @@ fn main() -> Result<(), slint::PlatformError>{
 
     app.on_change_haut(move || {
         let app_reelle = app_weak.unwrap();
-
+        
         let index = random_range(0..liste_pour_closure.len());
-        let chemin = liste_pour_closure[index].chemin_image.as_path();
-        let img = Image::load_from_path(chemin).unwrap();
+        let image = liste_pour_closure[index].image.clone();
 
-        app_reelle.set_image_haut(img);
+        app_reelle.set_image_haut(image);
     });
 
     let liste_pour_closure = vetements.clone();
@@ -58,21 +105,19 @@ fn main() -> Result<(), slint::PlatformError>{
         let app_reelle = app_weak.unwrap();
 
         let index = random_range(0..liste_pour_closure.len());
-        let chemin = liste_pour_closure[index].chemin_image.as_path();
-        let img = Image::load_from_path(chemin).unwrap();
+        let image= liste_pour_closure[index].image.clone();
 
-        app_reelle.set_image_bas(img);
+        app_reelle.set_image_bas(image);
     });
 
     ///////////////////////
     //   PAGE DE CARAC   //
     ///////////////////////
-    let chemins_vetement : Vec<Image> = vetements.iter()
-    .map(|v| Image::load_from_path(v.chemin_image.as_path()).unwrap())
+    let vetements_ui : Vec<VetementUI> = vetements.iter()
+    .map(|v| v.into())
     .collect();
 
-    let model = ModelRc::new(VecModel::from(chemins_vetement));
-    app.set_liste_vetements(model.into());
+    app.set_liste_vetements(ModelRc::new(VecModel::from(vetements_ui)));
 
     app.run()
 }
