@@ -1,14 +1,30 @@
 [
     {
-        "chemin_image": "./vetements/test.jpeg"
+        "chemin_image": "./vetements/test.jpeg",
+        "classe_vetement": "haut",
+        "couleurs": ["bleu", "rouge"],
+        "saison": ["hiver"],
+        "style": ["chic"]
     },
     {
-        "chemin_image": "./vetements/test2.jpeg"
+        "chemin_image": "./vetements/test2.jpeg",
+        "classe_vetement": "bas",
+        "couleurs": ["bleu", "rouge"],
+        "saison": ["ete"],
+        "style": ["chic"]
     },
     {
-        "chemin_image": "./vetements/test3.jpeg"
+        "chemin_image": "./vetements/test3.jpeg",
+        "classe_vetement": "chaussures",
+        "couleurs": ["bleu", "rouge"],
+        "saison": ["ete"],
+        "style": ["chic"]
     },
     {
-        "chemin_image": "./vetements/test4.jpeg"
+        "chemin_image": "./vetements/test4.jpeg",
+        "classe_vetement": "bas",
+        "couleurs": ["bleu", "rouge"],
+        "saison": ["printemps"],
+        "style": ["chill"]
     }
 ]
