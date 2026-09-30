@@ -2,7 +2,7 @@ import { style } from "style.slint";
 import { Bouton } from "bouton_txt.slint";
 import { bouton_skip } from "bouton_skip.slint";
 import { bouton_carrousel } from "bouton_carrousel.slint";
-import { VetementUI } from "vetement.slint";
+import { VetementUI, Donnees } from "vetement.slint";
 
 
 export component PageEdit inherits Rectangle {
@@ -15,7 +15,6 @@ export component PageEdit inherits Rectangle {
 
     in property <[VetementUI]> liste_vetements ;
     in-out property <int> index_actuel: 0;
-    in property <VetementUI> vetement;
 
     callback ouvrir_edition();
 
@@ -42,8 +41,14 @@ export component PageEdit inherits Rectangle {
             
             spacing: 40px;
 
-            couleur := bouton-carrousel {}
-            saison := bouton-carrousel{}
+            classe := bouton-carrousel {
+                titre: "Type de vêtement";
+                valeurs: Donnees.ClasseVetement;
+            }
+            saison := bouton-carrousel{
+                titre: "Saisons";
+                valeurs: Donnees.Saisons;
+            }
         }
 
         VerticalLayout {
@@ -55,8 +60,14 @@ export component PageEdit inherits Rectangle {
             
             spacing: 40px;
 
-            couleura := bouton-carrousel {}
-            saison4 := bouton-carrousel{}
+            couleurs := bouton-carrousel {
+                titre:"Couleur";
+                valeurs: Donnees.Couleurs;
+            }
+            style := bouton-carrousel{
+                titre:"Style";
+                valeurs: Donnees.Styles;    
+            }
         }
 
         validation := Bouton {

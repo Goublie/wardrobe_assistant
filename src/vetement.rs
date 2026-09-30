@@ -1,20 +1,21 @@
 use serde_derive::Deserialize;
 use std::path::PathBuf;
 use slint::*;
+use strum::*;
 
-#[derive(Deserialize, Debug, Clone)]
+#[derive(Deserialize, Debug, Clone, Copy, EnumIter, Display)]
 #[serde(rename_all = "lowercase")]
 pub enum Couleur {Beige, Bleu, Brun, Jaune, Orange, Rose, Rouge, Vert, Violet }
 
-#[derive(Deserialize, Debug, Clone)]
+#[derive(Deserialize, Debug, Clone, Copy, EnumIter, Display)]
 #[serde(rename_all = "lowercase")]
 pub enum ClasseVetement {Haut, Bas, Chaussures, Complet}
 
-#[derive(Deserialize, Debug, Clone)]
+#[derive(Deserialize, Debug, Clone, Copy, EnumIter, Display)]
 #[serde(rename_all = "lowercase")]
 pub enum Saison {Printemps, Ete, Automne, Hiver}
 
-#[derive(Deserialize, Debug, Clone)]
+#[derive(Deserialize, Debug, Clone, Copy, EnumIter, Display)]
 #[serde(rename_all = "lowercase")]
 pub enum Style {Chill, Sport, Chic, Comfy}
 

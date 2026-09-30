@@ -1,6 +1,7 @@
 mod vetement;
 mod loader;
 
+use strum::*;
 use vetement::*;
 use loader::load_dressing;
 
@@ -10,55 +11,24 @@ impl From<&Vetement> for VetementUI{
     fn from(v: &Vetement) -> Self {
         VetementUI {
             image           : v.image.clone(),
-            classe_vetement : match v.attributs.classe_vetement {
-                ClasseVetement::Bas => ClasseVetementUI::Bas,
-                ClasseVetement::Chaussures=>ClasseVetementUI::Chaussures,
-                ClasseVetement::Complet=>ClasseVetementUI::Complet,
-                ClasseVetement::Haut=>ClasseVetementUI::Haut,
-            },
-            couleurs : { 
-                let coul : Vec<CouleurUI> = v.attributs.couleurs.iter()
-                    .map(|c| 
-                        match c {
-                            Couleur::Beige  => CouleurUI::Beige,
-                            Couleur::Bleu   => CouleurUI::Bleu,
-                            Couleur::Brun   => CouleurUI::Brun,
-                            Couleur::Jaune  => CouleurUI::Jaune,
-                            Couleur::Orange => CouleurUI::Orange,
-                            Couleur::Rose   => CouleurUI::Rose,
-                            Couleur::Rouge  => CouleurUI::Rouge,
-                            Couleur::Vert   => CouleurUI::Vert,
-                            Couleur::Violet => CouleurUI::Violet,                        
-                        }
-                    )
-                .collect();
+            classe_vetement_indice : v.attributs.classe_vetement as i32,
+            couleur_indices : { 
+                let coul : Vec<i32> = v.attributs.couleurs.iter()
+                    .map(|c| *c as i32)
+                    .collect();
 
                 ModelRc::new(VecModel::from(coul))
             },
-            saison          : { 
-                let sai : Vec<SaisonUI> = v.attributs.saison.iter()
-                    .map(|s|
-                        match s {
-                            Saison::Automne     => SaisonUI::Automne,
-                            Saison::Ete         => SaisonUI::Ete,
-                            Saison::Hiver       => SaisonUI::Hiver,
-                            Saison::Printemps   => SaisonUI::Printemps,
-                        }
-                    )
+            saison_indices          : { 
+                let sai : Vec<i32> = v.attributs.saison.iter()
+                    .map(|s| *s as i32)
                 .collect();
 
                 ModelRc::new(VecModel::from(sai))
             },
-            style           :  {
-                let sty : Vec<StyleUI> = v.attributs.style.iter()
-                .map(|st|
-                    match st {
-                        Style::Chic     => StyleUI::Chic,
-                        Style::Chill    => StyleUI::Chill,
-                        Style::Comfy    => StyleUI::Comfy,
-                        Style::Sport    => StyleUI::Sport,
-                    }
-                )
+            style_indices           :  {
+                let sty : Vec<i32> = v.attributs.style.iter()
+                .map(|st| *st as i32)
                 .collect();
 
                 ModelRc::new(VecModel::from(sty))
@@ -118,6 +88,16 @@ fn main() -> Result<(), slint::PlatformError>{
     .collect();
 
     app.set_liste_vetements(ModelRc::new(VecModel::from(vetements_ui)));
+
+    let liste_couleurs : Vec<SharedString> = Couleur::iter().map(|c| c.to_string().into()).collect();
+    let liste_saisons : Vec<SharedString> = Saison::iter().map(|c| c.to_string().into()).collect();
+    let liste_styles : Vec<SharedString> = Style::iter().map(|c| c.to_string().into()).collect();
+    let liste_classes : Vec<SharedString> = ClasseVetement::iter().map(|c| c.to_string().into()).collect();
+
+    app.global::<Donnees>().set_Couleurs(ModelRc::new(VecModel::from(liste_couleurs)));
+    app.global::<Donnees>().set_Saisons(ModelRc::new(VecModel::from(liste_saisons)));
+    app.global::<Donnees>().set_Styles(ModelRc::new(VecModel::from(liste_styles)));
+    app.global::<Donnees>().set_ClasseVetement(ModelRc::new(VecModel::from(liste_classes)));
 
     app.run()
 }

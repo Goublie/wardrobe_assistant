@@ -2,9 +2,11 @@ import { PageAccueil } from "PageAccueil.slint";
 import { PageDressing } from "PageDressing.slint";
 import { PageEdit } from "PageEdit.slint";
 import { style } from "style.slint";
-import { VetementUI } from "vetement.slint";
+import { VetementUI, Donnees } from "vetement.slint";
 
 enum Ecran {accueil, dressing, edit }
+
+export {Donnees}
 
 export component App inherits Window{
     width  : style.WIDTH;
@@ -49,7 +51,6 @@ export component App inherits Window{
 
     if (root.page == Ecran.edit) : PageEdit{
         liste_vetements: root.liste_vetements;
-        vetement: root.vetement;
 
         clic_accueil => {
             root.page = Ecran.accueil;
