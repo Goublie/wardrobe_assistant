@@ -2,6 +2,8 @@ import { style } from "style.slint";
 import { Bouton } from "bouton_txt.slint";
 import { bouton_skip } from "bouton_skip.slint";
 import { bouton_carrousel } from "bouton_carrousel.slint";
+import { VetementUI, Donnees } from "vetement.slint";
+
 
 export component PageEdit inherits Rectangle {
     in-out property <bool> mode_edition : false;
@@ -11,22 +13,18 @@ export component PageEdit inherits Rectangle {
     width: style.WIDTH;
     height: style.HEIGHT;
 
-    in property <[image]> liste_vetements ;
+    in property <[VetementUI]> liste_vetements ;
     in-out property <int> index_actuel: 0;
-    
+    in-out property <VetementUI> vetement_actuel;
+
     callback ouvrir_edition();
 
     callback clic_accueil();
     callback clic_valider();
 
-    
-    /* dans edition : 
-    - valider               V
-    - accueil               V
-    - photo du milieu       V
-    - boutons carroussel    V
-    */
-
+    /////////////
+    // EDITION //
+    /////////////
     if (root.mode_edition) : 
     edition := Rectangle {
 
@@ -39,8 +37,16 @@ export component PageEdit inherits Rectangle {
             
             spacing: 40px;
 
-            couleur := bouton-carrousel {}
-            saison := bouton-carrousel{}
+            classe := bouton-carrousel {
+                titre: "Type de vêtement";
+                valeurs: Donnees.ClasseVetement;
+                index_actuel <=> vetement_actuel.classe-vetement-indice;
+            }
+            saison := bouton-carrousel{
+                titre: "Saisons";
+                valeurs: Donnees.Saisons;
+                index_actuel : vetement_actuel.saison_indices[0];
+            }
         }
 
         VerticalLayout {
@@ -52,8 +58,15 @@ export component PageEdit inherits Rectangle {
             
             spacing: 40px;
 
-            couleura := bouton-carrousel {}
-            saison4 := bouton-carrousel{}
+            couleurs := bouton-carrousel {
+                titre:"Couleur";
+                valeurs: Donnees.Couleurs;
+                index_actuel : vetement_actuel.couleur_indices[0];
+            }
+            style := bouton-carrousel{
+                titre:"Style";
+                valeurs: Donnees.Styles;    
+            }
         }
 
         validation := Bouton {
@@ -71,18 +84,13 @@ export component PageEdit inherits Rectangle {
         Image {
             width: 260px;
             height: 200px;
-            source : liste_vetements[index_actuel];
+            source : liste_vetements[index_actuel].image;
         }
     }
 
-    /* dans carrousel :
-        - skip gauche   V
-        - skip droit    V
-        - caroussel     V
-        - accueil       V
-
-    */
-
+    ////////////////
+    //  CARROUSEL //
+    ////////////////
     if (!root.mode_edition) : 
     conteneur := Rectangle {
         caroussel := Rectangle{
@@ -96,7 +104,7 @@ export component PageEdit inherits Rectangle {
                 Image {
                     height: 260px;
                     width: 200px;
-                    source: vetement;
+                    source: vetement.image;
                 }
                 
                 // Positionnement dynamique
@@ -108,12 +116,12 @@ export component PageEdit inherits Rectangle {
                 TouchArea {
                     clicked => {
                         if (i == root.index_actuel) {
-                            // Si c'est l'image centrale -> on modifie le vêtement
                             root.ouvrir_edition();
+                            root.vetement_actuel = liste_vetements[index_actuel];
                             root.mode_edition = true;
                         } else {
-                            // Si c'est une image sur le côté -> on la centre
                             root.index_actuel = i;
+                            root.vetement_actuel = liste_vetements[index_actuel];
                             root.ouvrir_edition();
                             root.mode_edition = true;
                         }

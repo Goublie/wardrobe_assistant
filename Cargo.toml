@@ -9,6 +9,8 @@ serde_json = "1.0"
 serde_derive = "1.0.229"
 rand = "0.10.2"
 slint = "1.17.1"
+strum = "0.28.0"
+strum_macros = "0.28.0"
 
 [build-dependencies]
 slint-build = "1.8.0"

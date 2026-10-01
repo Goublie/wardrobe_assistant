@@ -1,0 +1,23 @@
+/*export enum CouleurUI {Beige, Bleu, Brun, Jaune, Orange, Rose, Rouge, Vert, Violet }
+
+export enum ClasseVetementUI {Haut, Bas, Chaussures, Complet}
+
+export enum SaisonUI {Printemps, Ete, Automne, Hiver}
+
+export enum StyleUI {Chill, Sport, Chic, Comfy}
+*/
+
+export global Donnees{
+    in property <[string]> ClasseVetement;
+    in property <[string]> Couleurs;
+    in property <[string]> Saisons;
+    in property <[string]> Styles;
+}
+
+export struct VetementUI {
+    image                   : image,
+    classe_vetement_indice  : int,
+    couleur_indices         : [int],
+    saison_indices           : [int],
+    style_indices            : [int]    
+}

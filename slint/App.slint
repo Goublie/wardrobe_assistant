@@ -2,8 +2,11 @@ import { PageAccueil } from "PageAccueil.slint";
 import { PageDressing } from "PageDressing.slint";
 import { PageEdit } from "PageEdit.slint";
 import { style } from "style.slint";
+import { VetementUI, Donnees } from "vetement.slint";
 
 enum Ecran {accueil, dressing, edit }
+
+export {Donnees}
 
 export component App inherits Window{
     width  : style.WIDTH;
@@ -15,7 +18,8 @@ export component App inherits Window{
     in property <image> image_haut;
     in property <image> image_bas;
     
-    in property <[image]> liste_vetements;
+    in property <[VetementUI]> liste_vetements;
+    in property <VetementUI> vetement;
 
     //CALL BACK
     callback change_bas();
