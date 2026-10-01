@@ -15,20 +15,16 @@ export component PageEdit inherits Rectangle {
 
     in property <[VetementUI]> liste_vetements ;
     in-out property <int> index_actuel: 0;
+    in-out property <VetementUI> vetement_actuel;
 
     callback ouvrir_edition();
 
     callback clic_accueil();
     callback clic_valider();
 
-    
-    /* dans edition : 
-    - valider               V
-    - accueil               V
-    - photo du milieu       V
-    - boutons carroussel    V
-    */
-
+    /////////////
+    // EDITION //
+    /////////////
     if (root.mode_edition) : 
     edition := Rectangle {
 
@@ -44,10 +40,12 @@ export component PageEdit inherits Rectangle {
             classe := bouton-carrousel {
                 titre: "Type de vêtement";
                 valeurs: Donnees.ClasseVetement;
+                index_actuel <=> vetement_actuel.classe-vetement-indice;
             }
             saison := bouton-carrousel{
                 titre: "Saisons";
                 valeurs: Donnees.Saisons;
+                index_actuel : vetement_actuel.saison_indices[0];
             }
         }
 
@@ -63,6 +61,7 @@ export component PageEdit inherits Rectangle {
             couleurs := bouton-carrousel {
                 titre:"Couleur";
                 valeurs: Donnees.Couleurs;
+                index_actuel : vetement_actuel.couleur_indices[0];
             }
             style := bouton-carrousel{
                 titre:"Style";
@@ -89,14 +88,9 @@ export component PageEdit inherits Rectangle {
         }
     }
 
-    /* dans carrousel :
-        - skip gauche   V
-        - skip droit    V
-        - caroussel     V
-        - accueil       V
-
-    */
-
+    ////////////////
+    //  CARROUSEL //
+    ////////////////
     if (!root.mode_edition) : 
     conteneur := Rectangle {
         caroussel := Rectangle{
@@ -122,12 +116,12 @@ export component PageEdit inherits Rectangle {
                 TouchArea {
                     clicked => {
                         if (i == root.index_actuel) {
-                            // Si c'est l'image centrale -> on modifie le vêtement
                             root.ouvrir_edition();
+                            root.vetement_actuel = liste_vetements[index_actuel];
                             root.mode_edition = true;
                         } else {
-                            // Si c'est une image sur le côté -> on la centre
                             root.index_actuel = i;
+                            root.vetement_actuel = liste_vetements[index_actuel];
                             root.ouvrir_edition();
                             root.mode_edition = true;
                         }
