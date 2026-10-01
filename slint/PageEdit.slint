@@ -3,6 +3,7 @@ import { Bouton } from "bouton_txt.slint";
 import { bouton_skip } from "bouton_skip.slint";
 import { bouton_carrousel } from "bouton_carrousel.slint";
 import { VetementUI, Donnees } from "vetement.slint";
+import { Liste-pastilles } from "Pastille.slint";
 
 
 export component PageEdit inherits Rectangle {
@@ -42,10 +43,9 @@ export component PageEdit inherits Rectangle {
                 valeurs: Donnees.ClasseVetement;
                 index_actuel <=> vetement_actuel.classe-vetement-indice;
             }
-            saison := bouton-carrousel{
+            saison := Liste-pastilles{
                 titre: "Saisons";
-                valeurs: Donnees.Saisons;
-                index_actuel : vetement_actuel.saison_indices[0];
+                options: Donnees.Saisons;
             }
         }
 
@@ -58,14 +58,13 @@ export component PageEdit inherits Rectangle {
             
             spacing: 40px;
 
-            couleurs := bouton-carrousel {
-                titre:"Couleur";
-                valeurs: Donnees.Couleurs;
-                index_actuel : vetement_actuel.couleur_indices[0];
+            couleurs := Liste-pastilles {
+                titre : "Couleur";
+                options: Donnees.Couleurs; 
             }
-            style := bouton-carrousel{
+            style := Liste-pastilles{
                 titre:"Style";
-                valeurs: Donnees.Styles;    
+                options: Donnees.Styles;    
             }
         }
 
