@@ -94,10 +94,17 @@ fn main() -> Result<(), slint::PlatformError>{
     let liste_styles : Vec<SharedString> = Style::iter().map(|c| c.to_string().into()).collect();
     let liste_classes : Vec<SharedString> = ClasseVetement::iter().map(|c| c.to_string().into()).collect();
 
-    app.global::<Donnees>().set_Couleurs(ModelRc::new(VecModel::from(liste_couleurs)));
-    app.global::<Donnees>().set_Saisons(ModelRc::new(VecModel::from(liste_saisons)));
-    app.global::<Donnees>().set_Styles(ModelRc::new(VecModel::from(liste_styles)));
-    app.global::<Donnees>().set_ClasseVetement(ModelRc::new(VecModel::from(liste_classes)));
+    let options_couleurs : Vec<option> = liste_couleurs.iter()
+        .map(|c| option{
+            valeur : c.clone(),
+            etat : false,
+            }
+        ).collect();
+
+    app.global::<Donnees>().set_Couleurs(ModelRc::new(VecModel::from(options_couleurs)));
+    //app.global::<Donnees>().set_Saisons(ModelRc::new(VecModel::from(liste_saisons)));
+    //app.global::<Donnees>().set_Styles(ModelRc::new(VecModel::from(liste_styles)));
+    //app.global::<Donnees>().set_ClasseVetement(ModelRc::new(VecModel::from(liste_classes)));
 
     app.run()
 }
