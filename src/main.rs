@@ -13,22 +13,22 @@ impl From<&Vetement> for VetementUI{
             image           : v.image.clone(),
             classe_vetement_indice : v.attributs.classe_vetement as i32,
             couleur_indices : { 
-                let coul : Vec<i32> = v.attributs.couleurs.iter()
-                    .map(|c| *c as i32)
-                    .collect();
+                let coul : Vec<bool> = Couleur::iter().map(|c| 
+                    v.attributs.couleurs.contains(&c)
+                ).collect();
 
                 ModelRc::new(VecModel::from(coul))
             },
             saison_indices          : { 
-                let sai : Vec<i32> = v.attributs.saison.iter()
-                    .map(|s| *s as i32)
+                let sai : Vec<bool> = Saison::iter()
+                    .map(|s| v.attributs.saison.contains(&s))
                 .collect();
 
                 ModelRc::new(VecModel::from(sai))
             },
             style_indices           :  {
-                let sty : Vec<i32> = v.attributs.style.iter()
-                .map(|st| *st as i32)
+                let sty : Vec<bool> = Style::iter()
+                .map(|st| v.attributs.style.contains(&st))
                 .collect();
 
                 ModelRc::new(VecModel::from(sty))
@@ -89,22 +89,26 @@ fn main() -> Result<(), slint::PlatformError>{
 
     app.set_liste_vetements(ModelRc::new(VecModel::from(vetements_ui)));
 
-    let liste_couleurs : Vec<SharedString> = Couleur::iter().map(|c| c.to_string().into()).collect();
-    let liste_saisons : Vec<SharedString> = Saison::iter().map(|c| c.to_string().into()).collect();
-    let liste_styles : Vec<SharedString> = Style::iter().map(|c| c.to_string().into()).collect();
+    let options_couleurs : Vec<option> = Couleur::iter().map(|e| option{
+            valeur : e.to_string().into(),
+            etat : false,}).collect();
+    let options_saisons : Vec<option> = Saison::iter().map(|e| option{
+            valeur : e.to_string().into(),
+            etat : false,}).collect();
+    let options_styles : Vec<option> = Style::iter().map(|e| option{
+            valeur : e.to_string().into(),
+            etat : false,}).collect();
     let liste_classes : Vec<SharedString> = ClasseVetement::iter().map(|c| c.to_string().into()).collect();
 
-    let options_couleurs : Vec<option> = liste_couleurs.iter()
-        .map(|c| option{
-            valeur : c.clone(),
-            etat : false,
-            }
-        ).collect();
-
     app.global::<Donnees>().set_Couleurs(ModelRc::new(VecModel::from(options_couleurs)));
-    //app.global::<Donnees>().set_Saisons(ModelRc::new(VecModel::from(liste_saisons)));
-    //app.global::<Donnees>().set_Styles(ModelRc::new(VecModel::from(liste_styles)));
-    //app.global::<Donnees>().set_ClasseVetement(ModelRc::new(VecModel::from(liste_classes)));
+    app.global::<Donnees>().set_Saisons(ModelRc::new(VecModel::from(options_saisons)));
+    app.global::<Donnees>().set_Styles(ModelRc::new(VecModel::from(options_styles)));
+    app.global::<Donnees>().set_ClasseVetement(ModelRc::new(VecModel::from(liste_classes)));
+
+/*    app.on_ouvrir_edition(move|| {
+        let app_reelle = app_weak.unwrap();
+
+    });*/
 
     app.run()
 }

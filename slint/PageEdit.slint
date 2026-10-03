@@ -5,7 +5,6 @@ import { bouton_carrousel } from "bouton_carrousel.slint";
 import { VetementUI, Donnees } from "vetement.slint";
 import { Liste-pastilles } from "Pastille.slint";
 
-
 export component PageEdit inherits Rectangle {
     in-out property <bool> mode_edition : false;
     
@@ -46,6 +45,7 @@ export component PageEdit inherits Rectangle {
             saison := Liste-pastilles{
                 titre: "Saisons";
                 options: Donnees.Saisons;
+                etats: vetement_actuel.saison-indices;
             }
         }
 
@@ -115,8 +115,8 @@ export component PageEdit inherits Rectangle {
                 TouchArea {
                     clicked => {
                         if (i == root.index_actuel) {
-                            root.ouvrir_edition();
                             root.vetement_actuel = liste_vetements[index_actuel];
+                            root.ouvrir_edition();
                             root.mode_edition = true;
                         } else {
                             root.index_actuel = i;

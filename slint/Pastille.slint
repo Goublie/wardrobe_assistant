@@ -2,13 +2,11 @@ import { style } from "style.slint";
 import { option } from "vetement.slint";
 
 export component Pastille inherits Rectangle {
-    in property <string> texte: "Bleu";
+    in property <string> texte;
     in-out property <bool> est_selectionne: false;
     
-    // Ergonomie tactile : 40px offre une surface de frappe plus fiable sur une dalle embarquée
     height: 40px; 
     
-    // Redimensionnement dynamique : encombrement exact du texte + 15px de marge de chaque côté
     width: label.preferred-width + 30px; 
 
     border-radius: self.height / 2; 
@@ -33,8 +31,8 @@ export component Pastille inherits Rectangle {
 export component Liste_pastilles inherits VerticalLayout {
     in property <string> titre: "titre";
     in property <[option]> options ;
-    in property <[int]> index_actifs;
-    
+    in property <[bool]> etats;
+
     spacing: 12px;
     alignment: center;
     cross-axis-alignment: center;
@@ -44,16 +42,15 @@ export component Liste_pastilles inherits VerticalLayout {
         font-weight: 700;
     }
     
-    // Le FlexboxLayout gère le wrapping automatiquement
     FlexboxLayout {
         spacing: 10px;
 
         width: 400px;
         height: 100px;
 
-        for opt in root.options : Pastille {
+        for opt[i] in root.options : Pastille {
             texte: opt.valeur;
-            est_selectionne: opt.etat;
+            est_selectionne: etats[i];
         }
     }
 }
