@@ -1,9 +1,7 @@
 import { style } from "style.slint";
-import { Bouton } from "bouton_txt.slint";
-import { bouton_skip } from "bouton_skip.slint";
-import { bouton_carrousel } from "bouton_carrousel.slint";
+import { Bouton, BoutonSkip, BoutonCarrousel, ListePastilles } from "Composants.slint";
 import { VetementUI, Donnees } from "vetement.slint";
-import { Liste-pastilles } from "Pastille.slint";
+
 
 export component PageEdit inherits Rectangle {
     in-out property <bool> mode_edition : false;
@@ -37,12 +35,12 @@ export component PageEdit inherits Rectangle {
             
             spacing: 40px;
 
-            classe := bouton-carrousel {
+            classe := BoutonCarrousel {
                 titre: "Type de vêtement";
                 valeurs: Donnees.ClasseVetement;
                 index_actuel <=> vetement_actuel.classe-vetement-indice;
             }
-            saison := Liste-pastilles{
+            saison := ListePastilles{
                 titre: "Saisons";
                 options: Donnees.Saisons;
                 etats <=> vetement_actuel.saison-indices;
@@ -58,12 +56,12 @@ export component PageEdit inherits Rectangle {
             
             spacing: 40px;
 
-            couleurs := Liste-pastilles {
+            couleurs := ListePastilles {
                 titre : "Couleur";
                 options: Donnees.Couleurs; 
                 etats <=> vetement_actuel.couleur-indices;
             }
-            style := Liste-pastilles{
+            style := ListePastilles{
                 titre:"Style";
                 options: Donnees.Styles;    
                 etats <=> vetement_actuel.style-indices;
@@ -130,7 +128,7 @@ export component PageEdit inherits Rectangle {
                 }
             }
 
-        bouton_skip {
+        BoutonSkip {
             x: 40px;
             transform-rotation: 180deg;
 
@@ -139,7 +137,7 @@ export component PageEdit inherits Rectangle {
             }
         }
 
-        bouton_skip {
+        BoutonSkip {
 
             x: 650px;
             clicked => {
