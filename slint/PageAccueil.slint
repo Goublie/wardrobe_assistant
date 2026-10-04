@@ -1,5 +1,5 @@
-import { style } from "style.slint";
-import { Bouton } from "bouton_txt.slint";
+import { Style } from "Style.slint";
+import { Bouton } from "Composants.slint";
 
 export component PageAccueil inherits Rectangle {
     width  : 800px; 
@@ -9,7 +9,7 @@ export component PageAccueil inherits Rectangle {
     callback clic_edit();
     callback clic_laver();
     
-    background: style.background;
+    background: Style.background;
 
     Text {
         text: "Prête à slay ?";

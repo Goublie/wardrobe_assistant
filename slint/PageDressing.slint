@@ -1,14 +1,13 @@
-import { style } from "style.slint";
-import { Bouton } from "bouton_txt.slint";
-import { bouton_skip } from "bouton_skip.slint";
+import { Style } from "Style.slint";
+import { Bouton, BoutonSkip  } from "Composants.slint";
 
 export component PageDressing inherits Rectangle {
-    width: style.WIDTH;
-    height: style.HEIGHT;
+    width: Style.WIDTH;
+    height: Style.HEIGHT;
 
     callback clic_accueil();
 
-    background: style.background;
+    background: Style.background;
     
     bouton_retour := Bouton {
         x: 560px;
@@ -35,7 +34,7 @@ export component PageDressing inherits Rectangle {
         source: root.image_bas;
     }
 
-    haut_droit := bouton-skip{
+    haut_droit := BoutonSkip{
         x: 590px;
         y: 75px;
         
@@ -44,7 +43,7 @@ export component PageDressing inherits Rectangle {
         }
     }
 
-    haut_gauche := bouton-skip{
+    haut_gauche := BoutonSkip{
         x: 110px;
         y: 75px;
         transform-rotation: 180deg;
@@ -54,7 +53,7 @@ export component PageDressing inherits Rectangle {
         }
     }
 
-    bas_droit := bouton-skip{
+    bas_droit := BoutonSkip{
         x: 590px;
         y: 300px;
         
@@ -63,7 +62,7 @@ export component PageDressing inherits Rectangle {
         }
     }
 
-    bas_gauche := bouton-skip{
+    bas_gauche := BoutonSkip{
         x: 110px;
         y: 300px;
         transform-rotation: 180deg;
