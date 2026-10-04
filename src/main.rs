@@ -1,11 +1,9 @@
 mod vetement;
-mod loader;
-mod writer;
+mod storage;
 
 use strum::*;
 use vetement::*;
-use loader::load_dressing;
-use writer::write;
+use storage::{load_dressing, write_dressing};
 
 slint::include_modules!();
 
@@ -119,7 +117,7 @@ fn main() -> Result<(), slint::PlatformError>{
         let chemin = PathBuf::from(CHEMIN);
         let vetement : Vec<VetementAsTxt> = app_reelle.get_liste_vetements().iter().map(|m| VetementAsTxt::from(&m)).collect();
 
-        write(chemin,vetement);
+        write_dressing(chemin,vetement);
     });
 
     app.run()
