@@ -1,0 +1,49 @@
+import { Style } from "Style.slint";
+import { Button } from "Components.slint";
+
+export component HomePage inherits Rectangle {
+    width  : 800px; 
+    height : 480px;
+
+    callback dressing_clic();
+    callback edit_clic();
+    callback wash_clic();
+    
+    background: Style.background;
+
+    Text {
+        text: "Prête à slay ?";
+        x: 0px;
+        y:10px;
+    }
+
+    Button {
+        x: 560px;
+        y: 100px;
+        text: "LAVER !";
+
+        clicked => {
+            wash_clic();
+        }
+    }
+
+    Button {
+        x: 560px;
+        y: 200px;
+        text: "MODIFIER MON DRESSING !";
+
+        clicked => {
+            edit_clic();
+        }
+    }
+
+    Button {
+        x: 560px;
+        y: 400px;
+        text: "SLAY !";
+
+        clicked => {
+            dressing_clic();
+        }
+    }
+}

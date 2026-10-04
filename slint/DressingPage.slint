@@ -1,0 +1,75 @@
+import { Style } from "Style.slint";
+import { Button, SkipButton  } from "Components.slint";
+
+export component DressingPage inherits Rectangle {
+    width: Style.WIDTH;
+    height: Style.HEIGHT;
+
+    callback home_clic();
+
+    background: Style.background;
+    
+    home_button := Button {
+        x: 560px;
+        y: 400px;
+
+        TouchArea {
+            clicked => {root.home_clic();}
+        }
+    }
+
+    in property <image> top_image;
+    in property <image> bottom_image;
+
+    callback change_top();
+    callback change_bottom();
+
+    Image {
+        x: 300px; y: 40px; width: 200px; height: 180px;
+        source: root.top_image;
+    }
+
+    Image {
+        x: 300px; y: 260px; width: 200px; height: 180px;
+        source: root.bottom_image;
+    }
+
+    top_right := SkipButton{
+        x: 590px;
+        y: 75px;
+        
+        clicked => {
+            root.change_top();
+        }
+    }
+
+    top_left := SkipButton{
+        x: 110px;
+        y: 75px;
+        transform-rotation: 180deg;
+
+        clicked => {
+            root.change_bottom();
+        }
+    }
+
+    bottom_right := SkipButton{
+        x: 590px;
+        y: 300px;
+        
+        clicked => {
+            root.change_bottom();
+        }
+    }
+
+    bottom_left := SkipButton{
+        x: 110px;
+        y: 300px;
+        transform-rotation: 180deg;
+
+        clicked => {
+            root.change_bottom();
+        }
+    }
+
+}
