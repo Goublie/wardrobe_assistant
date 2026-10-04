@@ -4,8 +4,8 @@ import { Bouton } from "bouton_txt.slint";
 export component bouton_carrousel{
     in property <string> titre: "titre";
     in property <[string]> valeurs: ["Err"];
-    in property <int> total_options: valeurs.length; // Le nombre total de boules
-    in-out property <int> index_actuel: 0;  // La boule actuellement allumée (de 0 à total-1)
+    in property <int> total_options: valeurs.length; 
+    in-out property <int> index_actuel: 0;  
 
     VerticalLayout {
         spacing: 8px;

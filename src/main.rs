@@ -1,9 +1,11 @@
 mod vetement;
 mod loader;
+mod writer;
 
 use strum::*;
 use vetement::*;
 use loader::load_dressing;
+use writer::write;
 
 slint::include_modules!();
 
@@ -21,14 +23,14 @@ impl From<&Vetement> for VetementUI{
             },
             saison_indices          : { 
                 let sai : Vec<bool> = Saison::iter()
-                    .map(|s| v.attributs.saison.contains(&s))
+                    .map(|s| v.attributs.saisons.contains(&s))
                 .collect();
 
                 ModelRc::new(VecModel::from(sai))
             },
             style_indices           :  {
                 let sty : Vec<bool> = Style::iter()
-                .map(|st| v.attributs.style.contains(&st))
+                .map(|st| v.attributs.styles.contains(&st))
                 .collect();
 
                 ModelRc::new(VecModel::from(sty))
@@ -42,9 +44,11 @@ use slint::*;
 use slint::{ModelRc, VecModel};
 use rand::*;
 
+const CHEMIN : &str = "./vetements_exemple.json";
+
 fn main() -> Result<(), slint::PlatformError>{
     //CHARGEMENT JSON
-    let path = PathBuf::from(r"./vetements_exemple.json");
+    let path = PathBuf::from(CHEMIN);
     let vetements = load_dressing(path);
 
     // FIN CHARGEMENT JSON
@@ -105,10 +109,18 @@ fn main() -> Result<(), slint::PlatformError>{
     app.global::<Donnees>().set_Styles(ModelRc::new(VecModel::from(options_styles)));
     app.global::<Donnees>().set_ClasseVetement(ModelRc::new(VecModel::from(liste_classes)));
 
-/*    app.on_ouvrir_edition(move|| {
+    let app_weak = app.as_weak();
+
+    app.on_clic_valider(move|index, vetement_modifie| {
         let app_reelle = app_weak.unwrap();
 
-    });*/
+        app_reelle.get_liste_vetements().set_row_data(index as usize, vetement_modifie);
+
+        let chemin = PathBuf::from(CHEMIN);
+        let vetement : Vec<VetementAsTxt> = app_reelle.get_liste_vetements().iter().map(|m| VetementAsTxt::from(&m)).collect();
+
+        write(chemin,vetement);
+    });
 
     app.run()
 }

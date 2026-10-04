@@ -25,7 +25,7 @@ export component App inherits Window{
     callback change_bas();
     callback change_haut();
 
-    callback clic_valider();
+    callback clic_valider(index:int, vetement:VetementUI);
 
     if (root.page == Ecran.accueil) : PageAccueil{
         clic_dressing => {
@@ -56,8 +56,8 @@ export component App inherits Window{
             root.page = Ecran.accueil;
         }
 
-        clic_valider => {
-            root.clic_valider();
+        clic_valider(i,v) => {
+            root.clic_valider(i,v);
         }
     }
 }
