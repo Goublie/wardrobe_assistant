@@ -1,15 +1,15 @@
-import { style } from "style.slint";
+import { Style } from "Style.slint";
 import { Bouton, BoutonSkip, BoutonCarrousel, ListePastilles } from "Composants.slint";
-import { VetementUI, Donnees } from "vetement.slint";
+import { VetementUI, Possibilites } from "Donnees.slint";
 
 
 export component PageEdit inherits Rectangle {
     in-out property <bool> mode_edition : false;
     
-    background: style.background;
+    background: Style.background;
 
-    width: style.WIDTH;
-    height: style.HEIGHT;
+    width: Style.WIDTH;
+    height: Style.HEIGHT;
 
     in property <[VetementUI]> liste_vetements ;
     in-out property <int> index_actuel: 0;
@@ -37,12 +37,12 @@ export component PageEdit inherits Rectangle {
 
             classe := BoutonCarrousel {
                 titre: "Type de vêtement";
-                valeurs: Donnees.ClasseVetement;
+                valeurs: Possibilites.ClasseVetement;
                 index_actuel <=> vetement_actuel.classe-vetement-indice;
             }
             saison := ListePastilles{
                 titre: "Saisons";
-                options: Donnees.Saisons;
+                options: Possibilites.Saisons;
                 etats <=> vetement_actuel.saison-indices;
             }
         }
@@ -58,12 +58,12 @@ export component PageEdit inherits Rectangle {
 
             couleurs := ListePastilles {
                 titre : "Couleur";
-                options: Donnees.Couleurs; 
+                options: Possibilites.Couleurs;
                 etats <=> vetement_actuel.couleur-indices;
             }
             style := ListePastilles{
                 titre:"Style";
-                options: Donnees.Styles;    
+                options: Possibilites.Styles;    
                 etats <=> vetement_actuel.style-indices;
             }
         }
@@ -75,7 +75,7 @@ export component PageEdit inherits Rectangle {
             texte: "Valider";
 
             clicked => {
-                root.clic_valider(index_actuel, vetement_actuel);
+                root.clic_valider(root.index_actuel, root.vetement_actuel);
             }
         }
 

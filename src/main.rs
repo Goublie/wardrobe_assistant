@@ -104,10 +104,10 @@ fn main() -> Result<(), slint::PlatformError>{
             etat : false,}).collect();
     let liste_classes : Vec<SharedString> = ClasseVetement::iter().map(|c| c.to_string().into()).collect();
 
-    app.global::<Donnees>().set_Couleurs(ModelRc::new(VecModel::from(options_couleurs)));
-    app.global::<Donnees>().set_Saisons(ModelRc::new(VecModel::from(options_saisons)));
-    app.global::<Donnees>().set_Styles(ModelRc::new(VecModel::from(options_styles)));
-    app.global::<Donnees>().set_ClasseVetement(ModelRc::new(VecModel::from(liste_classes)));
+    app.global::<Possibilites>().set_Couleurs(ModelRc::new(VecModel::from(options_couleurs)));
+    app.global::<Possibilites>().set_Saisons(ModelRc::new(VecModel::from(options_saisons)));
+    app.global::<Possibilites>().set_Styles(ModelRc::new(VecModel::from(options_styles)));
+    app.global::<Possibilites>().set_ClasseVetement(ModelRc::new(VecModel::from(liste_classes)));
 
     let app_weak = app.as_weak();
 
