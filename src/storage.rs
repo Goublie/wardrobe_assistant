@@ -1,9 +1,9 @@
-use std::fs::File;
-use std::io::BufReader;
-use std::path::PathBuf;
-use serde_json::from_reader;
-
 use crate::vetement::{Vetement, VetementAsTxt};
+
+use std::io::{BufWriter, BufReader};
+use serde_json::from_reader;
+use std::path::PathBuf;
+use std::fs::File;
 
 pub fn load_dressing(chemin : PathBuf) -> Vec<Vetement>{
     let fichier = File::open(chemin).expect("Erreur, fichier introuvable");
@@ -22,3 +22,11 @@ pub fn load_dressing(chemin : PathBuf) -> Vec<Vetement>{
 
     vetements
 }
+
+pub fn write_dressing(chemin: PathBuf, vetements : Vec<VetementAsTxt>){
+    let fichier = File::create(chemin).expect("Erreur fichier introuvable");
+    let ecrivain = BufWriter::new(fichier);
+
+    serde_json::to_writer_pretty(ecrivain, &vetements).expect("Erreur lors de l'écriture");
+}
+
