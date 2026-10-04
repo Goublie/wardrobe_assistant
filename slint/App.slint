@@ -2,9 +2,11 @@ import { PageAccueil } from "PageAccueil.slint";
 import { PageDressing } from "PageDressing.slint";
 import { PageEdit } from "PageEdit.slint";
 import { style } from "style.slint";
-import { VetementUI } from "vetement.slint";
+import { VetementUI, Donnees } from "vetement.slint";
 
 enum Ecran {accueil, dressing, edit }
+
+export {Donnees}
 
 export component App inherits Window{
     width  : style.WIDTH;
@@ -23,7 +25,7 @@ export component App inherits Window{
     callback change_bas();
     callback change_haut();
 
-    callback clic_valider();
+    callback clic_valider(index:int, vetement:VetementUI);
 
     if (root.page == Ecran.accueil) : PageAccueil{
         clic_dressing => {
@@ -49,14 +51,13 @@ export component App inherits Window{
 
     if (root.page == Ecran.edit) : PageEdit{
         liste_vetements: root.liste_vetements;
-        vetement: root.vetement;
 
         clic_accueil => {
             root.page = Ecran.accueil;
         }
 
-        clic_valider => {
-            root.clic_valider();
+        clic_valider(i,v) => {
+            root.clic_valider(i,v);
         }
     }
 }

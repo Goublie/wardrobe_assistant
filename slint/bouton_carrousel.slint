@@ -2,15 +2,15 @@ import { style } from "style.slint";
 import { Bouton } from "bouton_txt.slint";
 
 export component bouton_carrousel{
-    in property <string> titre: "couleur";
-    in property <[string]> valeurs: ["gris", "rouge", "vert", "jaune", "b", "z"];
-    in property <int> total_options: valeurs.length; // Le nombre total de boules
-    in-out property <int> index_actuel: 0;  // La boule actuellement allumée (de 0 à total-1)
+    in property <string> titre: "titre";
+    in property <[string]> valeurs: ["Err"];
+    in property <int> total_options: valeurs.length; 
+    in-out property <int> index_actuel: 0;  
 
     VerticalLayout {
         spacing: 8px;
 
-        // --- LE TITRE ---
+        //LE TITRE
         Text {
             text: root.titre;
             color: style.color3;
@@ -42,56 +42,3 @@ export component bouton_carrousel{
         }
     }
 }
-
-/*export component SelecteurCaracteristique inherits Rectangle {
-    
-
-    VerticalLayout {
-        spacing: 10px; // Espace entre le titre, le bouton et les points
-        alignment: center;
-
-        
-
-        // --- LE BOUTON CLICABLE ---
-        Rectangle {
-            height: 50px;
-            border-radius: 15px; // Bords un peu moins ronds que les chevrons pour varier
-            background: touch.pressed ? style.color2.darker(0.1) : style.color2; // Animation au clic
-            
-            // Ombre portée Barbiecore
-            drop-shadow-color: #FF1493;
-            drop-shadow-blur: touch.pressed ? 2px : 8px;
-            drop-shadow-offset-y: touch.pressed ? 1px : 3px;
-
-            Text {
-                text: root.valeur_actuelle;
-                color: #FFE4E1;
-                font-size: 22px;
-                font-weight: 800;
-                horizontal-alignment: center;
-                vertical-alignment: center;
-            }
-
-            touch := TouchArea {
-                clicked => { root.clicked(); }
-            }
-        }
-
-        // --- LES INDICATEURS (Les petites boules) ---
-        HorizontalLayout {
-            spacing: 8px;
-            alignment: center; // Centre les boules sous le bouton
-            
-            // Slint crée automatiquement un rectangle pour chaque option !
-            for i in 5 : Rectangle {
-                width: 10px;
-                height: 10px;
-                border-radius: 5px; // Rend le carré parfaitement rond
-                
-                // Si la boule correspond à l'index actuel, elle s'allume (Deep Pink)
-                // Sinon elle reste éteinte (Light Pink)
-                background: i == 5 ? #FF1493 : #FFB6C1;
-            }
-        }
-    }
-}*/
