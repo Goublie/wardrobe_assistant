@@ -1,9 +1,9 @@
-use std::fs::File;
-use std::io::{BufWriter, BufReader};
-use std::path::PathBuf;
-use serde_json::from_reader;
-
 use crate::vetement::{Vetement, VetementAsTxt};
+
+use std::io::{BufWriter, BufReader};
+use serde_json::from_reader;
+use std::path::PathBuf;
+use std::fs::File;
 
 pub fn load_dressing(chemin : PathBuf) -> Vec<Vetement>{
     let fichier = File::open(chemin).expect("Erreur, fichier introuvable");

@@ -1,26 +1,29 @@
-use serde::Serialize;
+use crate::VetementUI;
+
 use serde_derive::Deserialize;
 use std::path::PathBuf;
+use serde::Serialize;
 use slint::*;
 use strum::*;
 
-use crate::VetementUI;
+macro_rules! enum_caracteristique {
+    ($nom_enum:ident { $($option:ident),* }) => {
+        
+        #[derive(Serialize, Deserialize, Debug, Clone, Copy, strum_macros::EnumIter, strum_macros::Display, PartialEq, strum_macros::FromRepr)]
+        #[serde(rename_all = "lowercase")]
+        pub enum $nom_enum {
+            $($option),*
+        }
+    };
+}
 
-#[derive(Deserialize, Debug, Clone, Copy, EnumIter, Display, PartialEq, FromRepr, Serialize)]
-#[serde(rename_all = "lowercase")]
-pub enum Couleur {Beige, Bleu, Brun, Jaune, Orange, Rose, Rouge, Vert, Violet }
+enum_caracteristique!(Couleur {Beige, Bleu, Brun, Jaune, Orange, Rose, Rouge, Vert, Violet});
 
-#[derive(Deserialize, Debug, Clone, Copy, EnumIter, Display, FromRepr, Serialize)]
-#[serde(rename_all = "lowercase")]
-pub enum ClasseVetement {Haut, Bas, Chaussures, Complet}
+enum_caracteristique!( ClasseVetement {Haut, Bas, Chaussures, Complet});
 
-#[derive(Deserialize, Debug, Clone, Copy, EnumIter, Display, PartialEq, FromRepr, Serialize)]
-#[serde(rename_all = "lowercase")]
-pub enum Saison {Printemps, Ete, Automne, Hiver}
+enum_caracteristique!( Saison {Printemps, Ete, Automne, Hiver});
 
-#[derive(Deserialize, Debug, Clone, Copy, EnumIter, Display, PartialEq, FromRepr, Serialize)]
-#[serde(rename_all = "lowercase")]
-pub enum Style {Chill, Sport, Chic, Comfy}
+enum_caracteristique!( Style {Chill, Sport, Chic, Comfy});
 
 #[derive(Deserialize, Debug, Clone, Serialize)]
 pub struct Attributs{
@@ -45,6 +48,36 @@ pub struct VetementAsTxt{
 pub struct Vetement{
     pub image       : Image,
     pub attributs   : Attributs,
+}
+
+impl From<&Vetement> for VetementUI{
+    fn from(v: &Vetement) -> Self {
+        VetementUI {
+            image           : v.image.clone(),
+            classe_vetement_indice : v.attributs.classe_vetement as i32,
+            couleur_indices : { 
+                let coul : Vec<bool> = Couleur::iter().map(|c| 
+                    v.attributs.couleurs.contains(&c)
+                ).collect();
+
+                ModelRc::new(VecModel::from(coul))
+            },
+            saison_indices          : { 
+                let sai : Vec<bool> = Saison::iter()
+                    .map(|s| v.attributs.saisons.contains(&s))
+                .collect();
+
+                ModelRc::new(VecModel::from(sai))
+            },
+            style_indices           :  {
+                let sty : Vec<bool> = Style::iter()
+                .map(|st| v.attributs.styles.contains(&st))
+                .collect();
+
+                ModelRc::new(VecModel::from(sty))
+            }
+        }
+    }
 }
 
 impl From<&VetementUI> for VetementAsTxt {

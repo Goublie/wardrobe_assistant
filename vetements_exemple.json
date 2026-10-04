@@ -1,14 +1,14 @@
 [
   {
     "chemin_image": "./vetements/test.jpeg",
-    "classe_vetement": "bas",
+    "classe_vetement": "complet",
     "couleurs": [
       "bleu",
       "brun",
       "rouge"
     ],
     "saisons": [
-      "automne",
+      "ete",
       "hiver"
     ],
     "styles": [
