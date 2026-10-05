@@ -91,24 +91,26 @@ export component EditPage inherits Rectangle {
     //  CAROUSEL //
     ///////////////
     if (!root.edition_mode) : 
-    conteneur := Rectangle {
-        caroussel := Rectangle{
-            height:250px;
-
-            y : 50px;
+    container := Rectangle {
+        carousel := Rectangle{
+            height:Style.image_height;
+            width: 100%;
+            x:0px;
 
             opacity: root.edition_mode? 0.0 : 1.0;
         
             for garment[i] in root.garments_list : Rectangle {
+                height: Style.image_height;
+                width: Style.image_width;
+
                 Image {
-                    height: 260px;
-                    width: 200px;
+                    width: 100%;
+                    height: 100%;
                     source: garment.image;
                 }
                 
-                // Positionnement dynamique
-                x: 280px + (i - root.current_index) * 260px; 
-                y: 30px;
+                //Dynamic positionning
+                x: Style.image_width/2 + (i - root.current_index) * (Style.image_width + 50px); 
                 animate x { duration: 350ms; easing: ease-in-out; }
 
                 TouchArea {
