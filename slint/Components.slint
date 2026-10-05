@@ -5,7 +5,7 @@ export component Button inherits Rectangle {
     in-out property <string> text: "DRESS ME";
     callback clicked;
     
-    width: 220px;
+    width: Math.max(150px, label.preferred-width + 80px);
     height: 60px;
     
     border-radius: self.height / 2; 
@@ -14,7 +14,7 @@ export component Button inherits Rectangle {
     background: touch.pressed ? Style.color1.darker(0.1) : Style.color1;
     border-color: Style.color2;
 
-    Text {
+    label :=Text {
         text: root.text;
         color: Style.color3;
 
@@ -40,6 +40,8 @@ export component CarouselButton{
     VerticalLayout {
         spacing: 8px;
 
+        alignment: center;
+        
         //LE TITRE
         Text {
             text: root.title;
@@ -51,6 +53,8 @@ export component CarouselButton{
 
         Button {
             text: values[root.current_index];
+
+            width : 200px;
 
             clicked => {
                 root.current_index +=1 ;
