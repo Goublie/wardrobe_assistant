@@ -11,6 +11,10 @@ export component EditPage inherits Rectangle {
     width: Style.WIDTH;
     height: Style.HEIGHT;
 
+    in property<length> image_width : 200px;
+    in property <length> image_height : image_width * Style.image_ratio;
+    in property <float> zoom : 1.2;
+
     in property <[GarmentUI]> garments_list ;
     in-out property <int> current_index: 0;
     in-out property <GarmentUI> current_garment;
@@ -81,8 +85,8 @@ export component EditPage inherits Rectangle {
 
 
         Image {
-            width: 260px;
-            height: 200px;
+            width: image_width * zoom;
+            height: image_height * zoom;
             source : garments_list[current_index].image;
         }
     }
@@ -93,15 +97,16 @@ export component EditPage inherits Rectangle {
     if (!root.edition_mode) : 
     container := Rectangle {
         carousel := Rectangle{
-            height:Style.image_height;
+            height:image_height;
             width: 100%;
             x:0px;
 
             opacity: root.edition_mode? 0.0 : 1.0;
         
             for garment[i] in root.garments_list : Rectangle {
-                height: Style.image_height;
-                width: Style.image_width;
+                background: red;
+                height: image_height;
+                width: image_width;
 
                 Image {
                     width: 100%;
@@ -110,7 +115,7 @@ export component EditPage inherits Rectangle {
                 }
                 
                 //Dynamic positionning
-                x: Style.image_width/2 + (i - root.current_index) * (Style.image_width + 50px); 
+                x: image_width/2 + (i - root.current_index) * (image_width + 50px); 
                 animate x { duration: 350ms; easing: ease-in-out; }
 
                 TouchArea {

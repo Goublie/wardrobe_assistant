@@ -7,6 +7,9 @@ export component DressingPage inherits Rectangle {
 
     callback home_clic();
 
+    in property <length> image_width : 130px;
+    in property <length> image_height : image_width * Style.image_ratio;
+
     background: Style.background;
     
     home_button := Button {
@@ -24,19 +27,25 @@ export component DressingPage inherits Rectangle {
     callback change_top();
     callback change_bottom();
 
-    Image {
-        x: 300px; y: 40px; width: 200px; height: 180px;
+    top := Image {
+        x: 400px - (image_width/2);
+        y: 22px;
+        width: image_width;
+        height: image_height;
         source: root.top_image;
     }
 
-    Image {
-        x: 300px; y: 260px; width: 200px; height: 180px;
+    bottom := Image {
+        x: 400px - (image_width/2); 
+        y: 197px; 
+        width: image_width; 
+        height: image_height;
         source: root.bottom_image;
     }
 
     top_right := SkipButton{
-        x: 590px;
-        y: 75px;
+        x: 523px;
+        y: 44px;
         
         clicked => {
             root.change_top();
@@ -44,8 +53,8 @@ export component DressingPage inherits Rectangle {
     }
 
     top_left := SkipButton{
-        x: 110px;
-        y: 75px;
+        x: 189px;
+        y: 44px;
         transform-rotation: 180deg;
 
         clicked => {
@@ -54,8 +63,8 @@ export component DressingPage inherits Rectangle {
     }
 
     bottom_right := SkipButton{
-        x: 590px;
-        y: 300px;
+        x: 523px;
+        y: 219px;
         
         clicked => {
             root.change_bottom();
@@ -63,8 +72,8 @@ export component DressingPage inherits Rectangle {
     }
 
     bottom_left := SkipButton{
-        x: 110px;
-        y: 300px;
+        x: 189px;
+        y: 219px;
         transform-rotation: 180deg;
 
         clicked => {
