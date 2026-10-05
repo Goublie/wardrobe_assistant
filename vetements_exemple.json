@@ -1,28 +1,30 @@
 [
   {
-    "chemin_image": "./vetements/test.jpeg",
-    "classe_vetement": "complet",
-    "couleurs": [
+    "image_path": "./vetements/test.jpeg",
+    "garment_type": "complet",
+    "colors": [
       "bleu",
       "brun",
       "rouge"
     ],
-    "saisons": [
+    "seasons": [
       "ete",
+      "automne",
       "hiver"
     ],
     "styles": [
-      "comfy"
+      "sport",
+      "chic"
     ]
   },
   {
-    "chemin_image": "./vetements/test2.jpeg",
-    "classe_vetement": "bas",
-    "couleurs": [
+    "image_path": "./vetements/test2.jpeg",
+    "garment_type": "bas",
+    "colors": [
       "bleu",
       "rouge"
     ],
-    "saisons": [
+    "seasons": [
       "ete"
     ],
     "styles": [
@@ -30,13 +32,13 @@
     ]
   },
   {
-    "chemin_image": "./vetements/test3.jpeg",
-    "classe_vetement": "chaussures",
-    "couleurs": [
+    "image_path": "./vetements/test3.jpeg",
+    "garment_type": "chaussures",
+    "colors": [
       "bleu",
       "rouge"
     ],
-    "saisons": [
+    "seasons": [
       "ete"
     ],
     "styles": [
@@ -44,13 +46,13 @@
     ]
   },
   {
-    "chemin_image": "./vetements/test4.jpeg",
-    "classe_vetement": "bas",
-    "couleurs": [
+    "image_path": "./vetements/test4.jpeg",
+    "garment_type": "bas",
+    "colors": [
       "bleu",
       "rouge"
     ],
-    "saisons": [
+    "seasons": [
       "printemps"
     ],
     "styles": [

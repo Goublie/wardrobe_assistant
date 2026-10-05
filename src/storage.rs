@@ -1,32 +1,24 @@
-use crate::vetement::{Vetement, VetementAsTxt};
+use crate::garment::{Garment, GarmentAsTxt};
 
 use std::io::{BufWriter, BufReader};
 use serde_json::from_reader;
 use std::path::PathBuf;
 use std::fs::File;
 
-pub fn load_dressing(chemin : PathBuf) -> Vec<Vetement>{
-    let fichier = File::open(chemin).expect("Erreur, fichier introuvable");
-    let lecteur = BufReader::new(fichier);
-
-    let mut vetements : Vec<Vetement> = vec![];
+pub fn load_closet(path : PathBuf) -> Vec<Garment>{
+    let file = File::open(path).expect("Erreur, fichier introuvable");
+    let reader = BufReader::new(file);
     
-    let vetements_manifeste : Vec<VetementAsTxt>;
+    let txt_clothes : Vec<GarmentAsTxt>;
 
-    vetements_manifeste = from_reader(lecteur).expect("Erreur de format");
+    txt_clothes = from_reader(reader).expect("Erreur de format");
 
-    for manifeste in vetements_manifeste.into_iter(){
-        let v : Vetement = Vetement::from_manifeste(manifeste);
-        vetements.push(v);
-    }
-
-    vetements
+    txt_clothes.iter().map(|g| g.into()).collect()
 }
 
-pub fn write_dressing(chemin: PathBuf, vetements : Vec<VetementAsTxt>){
-    let fichier = File::create(chemin).expect("Erreur fichier introuvable");
-    let ecrivain = BufWriter::new(fichier);
+pub fn write_closet(path: PathBuf, clothes : Vec<GarmentAsTxt>){
+    let file = File::create(path).expect("Erreur fichier introuvable");
+    let writer = BufWriter::new(file);
 
-    serde_json::to_writer_pretty(ecrivain, &vetements).expect("Erreur lors de l'écriture");
+    serde_json::to_writer_pretty(writer,&clothes).expect("Erreur lors de l'écriture");
 }
-

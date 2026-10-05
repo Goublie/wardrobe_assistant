@@ -1,0 +1,19 @@
+export struct Choice {
+    value : string ,
+    state : bool,
+}
+
+export global Possibilities {
+    in property <[string]> GarmentTypes;
+    in property <[Choice]> Colors;
+    in property <[Choice]> Seasons;
+    in property <[Choice]> Styles;
+}
+
+export struct GarmentUI {
+    image                   : image,
+    type_index              : int,
+    active_colors           : [bool],
+    active_seasons          : [bool],
+    active_styles           : [bool]    
+}

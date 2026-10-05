@@ -1,8 +1,8 @@
 import { Style } from "Style.slint";
-import { option } from "Donnees.slint";
+import { Choice } from "Data.slint";
 
-export component Bouton inherits Rectangle {
-    in-out property <string> texte: "DRESS ME";
+export component Button inherits Rectangle {
+    in-out property <string> text: "DRESS ME";
     callback clicked;
     
     width: 220px;
@@ -15,7 +15,7 @@ export component Bouton inherits Rectangle {
     border-color: Style.color2;
 
     Text {
-        text: root.texte;
+        text: root.text;
         color: Style.color3;
 
         font-size: 22px;
@@ -30,30 +30,31 @@ export component Bouton inherits Rectangle {
         clicked => { root.clicked(); }
     }
 }
-export component BoutonCarrousel{
-    in property <string> titre: "titre";
-    in property <[string]> valeurs: ["Err"];
-    in property <int> total_options: valeurs.length; 
-    in-out property <int> index_actuel: 0;  
+
+export component CarouselButton{
+    in property <string> title: "titre";
+    in property <[string]> values: ["Err"];
+    in property <int> total_options: values.length; 
+    in-out property <int> current_index: 0;  
 
     VerticalLayout {
         spacing: 8px;
 
         //LE TITRE
         Text {
-            text: root.titre;
+            text: root.title;
             color: Style.color3;
             font-size: 20px;
             font-weight: 700;
             horizontal-alignment: center;
         }
 
-        Bouton {
-            texte: valeurs[root.index_actuel];
+        Button {
+            text: values[root.current_index];
 
             clicked => {
-                root.index_actuel +=1 ;
-                root.index_actuel = Math.mod(root.index_actuel, root.total_options);  
+                root.current_index +=1 ;
+                root.current_index = Math.mod(root.current_index, root.total_options);  
             }
         }
 
@@ -64,29 +65,29 @@ export component BoutonCarrousel{
             for i in root.total_options : Rectangle {
                 width: 10px;
                 height: 10px;
-                border-radius: 5px; // Rend le carré parfaitement rond
+                border-radius: 5px; // Transform the rectangle into a circle
                 
-                background: i == root.index_actuel ? Style.color1 : Style.color1.darker(0.2);
+                background: i == root.current_index ? Style.color1 : Style.color1.darker(0.2);
             }
         }
     }
 }
 
-export component BoutonSkip inherits Rectangle {
+export component SkipButton inherits Rectangle {
     in property <float> eq_radius : 120;
     callback clicked;
 
-    in property <bool> actif: true;
+    in property <bool> live: true;
 
     width : eq_radius * 1px;
     height: eq_radius * 1px;
     background: touch.pressed? Style.color1.darker(0.1) : Style.color1;
 
-    border-radius: eq_radius / 2 *1px; //Transformation en cercle
+    border-radius: eq_radius / 2 *1px; //Transformation in a circle
     border-color: Style.color2;
     border-width: 4px;
 
-    //Chevron
+    //Arrows
     Path {
         width: 3500000px;
         height: 67px;
@@ -97,21 +98,21 @@ export component BoutonSkip inherits Rectangle {
         stroke-line-join: round;
     }
 
-    //surface cliquable
+    //click area
     touch := TouchArea {
         width: 100%;
         height: 100%;
-        enabled: actif;
+        enabled: live;
         clicked => { root.clicked(); }
     }
 }
 
 
-export component Pastille inherits Rectangle {
-    in property <string> texte;
-    in property <bool> est_selectionne;
+export component Chip inherits Rectangle {
+    in property <string> text;
+    in property <bool> is_selected;
     
-    callback est_clique();
+    callback is_clicked();
 
     height: 40px; 
     
@@ -120,10 +121,10 @@ export component Pastille inherits Rectangle {
     border-radius: self.height / 2; 
     border-width: 3px;
     border-color: Style.color2;
-    background: root.est_selectionne ? Style.color2 : Style.color1;
+    background: root.is_selected? Style.color2 : Style.color1;
     
     label := Text { 
-        text: root.texte; 
+        text: root.text; 
         color: Style.color3; 
         horizontal-alignment: center;
         vertical-alignment: center;
@@ -132,21 +133,21 @@ export component Pastille inherits Rectangle {
     TouchArea {
         width: 100%;
         height: 100%;
-        clicked => { root.est_clique() }
+        clicked => { root.is_clicked() }
     }
 }
 
-export component ListePastilles inherits VerticalLayout {
-    in property <string> titre: "titre";
-    in property <[option]> options ;
-    in-out property <[bool]> etats;
+export component ChipsList inherits VerticalLayout {
+    in property <string> title: "titre";
+    in property <[Choice]> options ;
+    in-out property <[bool]> states;
 
     spacing: 12px;
     alignment: center;
     cross-axis-alignment: center;
 
     Text {
-        text: root.titre;
+        text: root.title;
         font-weight: 700;
     }
     
@@ -156,12 +157,12 @@ export component ListePastilles inherits VerticalLayout {
         width: 400px;
         height: 100px;
 
-        for opt[i] in root.options : Pastille {
-            texte: opt.valeur;
-            est_selectionne: etats[i];
+        for opt[i] in root.options : Chip {
+            text: opt.value;
+            is_selected: states[i];
 
-            est_clique => {
-                root.etats[i] = !root.etats[i];
+            is_clicked => {
+                root.states[i] = !root.states[i];
             }
         }
     }

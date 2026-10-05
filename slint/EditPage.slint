@@ -1,0 +1,160 @@
+import { Style } from "Style.slint";
+import { Button, SkipButton, CarouselButton, ChipsList } from "Components.slint";
+import { GarmentUI, Possibilities } from "Data.slint";
+
+
+export component EditPage inherits Rectangle {
+    in-out property <bool> edition_mode : false;
+    
+    background: Style.background;
+
+    width: Style.WIDTH;
+    height: Style.HEIGHT;
+
+    in property <[GarmentUI]> garments_list ;
+    in-out property <int> current_index: 0;
+    in-out property <GarmentUI> current_garment;
+
+    callback open_edition();
+
+    callback home_clic();
+    callback save_clic(int, GarmentUI);
+
+    /////////////
+    // EDITION //
+    /////////////
+    if (root.edition_mode) : 
+    edition := Rectangle {
+
+        VerticalLayout {
+            x: 40px;
+            y: 50px;
+
+            width: 200px;
+            height: 200px;
+            
+            spacing: 40px;
+
+            classe := CarouselButton {
+                title: "Type de vêtement";
+                values: Possibilities.GarmentTypes;
+                current_index <=> current_garment.type_index;
+            }
+            saison := ChipsList{
+                title: "Saisons";
+                options: Possibilities.Seasons;
+                states <=> current_garment.active_seasons;
+            }
+        }
+
+        VerticalLayout {
+            x: 560px;
+            y: 50px;
+
+            width: 200px;
+            height: 200px;
+            
+            spacing: 40px;
+
+            couleurs := ChipsList {
+                title : "Couleur";
+                options: Possibilities.Colors;
+                states <=> current_garment.active_colors;
+            }
+            style := ChipsList{
+                title:"Style";
+                options: Possibilities.Styles;    
+                states <=> current_garment.active_styles;
+            }
+        }
+
+        save := Button {
+            x: 550px;
+            y: 400px;
+            
+            text: "Valider";
+
+            clicked => {
+                root.save_clic(root.current_index, root.current_garment);
+            }
+        }
+
+
+        Image {
+            width: 260px;
+            height: 200px;
+            source : garments_list[current_index].image;
+        }
+    }
+
+    ///////////////
+    //  CAROUSEL //
+    ///////////////
+    if (!root.edition_mode) : 
+    conteneur := Rectangle {
+        caroussel := Rectangle{
+            height:250px;
+
+            y : 50px;
+
+            opacity: root.edition_mode? 0.0 : 1.0;
+        
+            for garment[i] in root.garments_list : Rectangle {
+                Image {
+                    height: 260px;
+                    width: 200px;
+                    source: garment.image;
+                }
+                
+                // Positionnement dynamique
+                x: 280px + (i - root.current_index) * 260px; 
+                y: 30px;
+                animate x { duration: 350ms; easing: ease-in-out; }
+
+                TouchArea {
+                    clicked => {
+                        if (i == root.current_index) {
+                            root.current_garment = garments_list[current_index];
+                            root.open_edition();
+                            root.edition_mode = true;
+                        } else {
+                            root.current_index = i;
+                            root.current_garment = garments_list[current_index];
+                            root.open_edition();
+                            root.edition_mode = true;
+                        }
+                    }
+                }
+            }
+
+        SkipButton {
+            x: 40px;
+            transform-rotation: 180deg;
+
+            clicked => {
+                root.current_index -= 1
+            }
+        }
+
+        SkipButton {
+
+            x: 650px;
+            clicked => {
+                root.current_index += 1;
+            }
+        }
+    }
+    }
+
+    //Home button always visible
+    home_btn := Button {
+        x: 10px;
+        y: 400px;
+
+        text: "Accueil";
+
+        clicked => {
+            home_clic();
+        }
+    }
+}

@@ -1,74 +1,74 @@
 import { Style } from "Style.slint";
-import { Bouton, BoutonSkip  } from "Composants.slint";
+import { Button, SkipButton  } from "Components.slint";
 
-export component PageDressing inherits Rectangle {
+export component DressingPage inherits Rectangle {
     width: Style.WIDTH;
     height: Style.HEIGHT;
 
-    callback clic_accueil();
+    callback home_clic();
 
     background: Style.background;
     
-    bouton_retour := Bouton {
+    home_button := Button {
         x: 560px;
         y: 400px;
 
         TouchArea {
-            clicked => {root.clic_accueil();}
+            clicked => {root.home_clic();}
         }
     }
 
-    in property <image> image_haut;
-    in property <image> image_bas;
+    in property <image> top_image;
+    in property <image> bottom_image;
 
-    callback change_haut();
-    callback change_bas();
+    callback change_top();
+    callback change_bottom();
 
     Image {
         x: 300px; y: 40px; width: 200px; height: 180px;
-        source: root.image_haut;
+        source: root.top_image;
     }
 
     Image {
         x: 300px; y: 260px; width: 200px; height: 180px;
-        source: root.image_bas;
+        source: root.bottom_image;
     }
 
-    haut_droit := BoutonSkip{
+    top_right := SkipButton{
         x: 590px;
         y: 75px;
         
         clicked => {
-            root.change_haut();
+            root.change_top();
         }
     }
 
-    haut_gauche := BoutonSkip{
+    top_left := SkipButton{
         x: 110px;
         y: 75px;
         transform-rotation: 180deg;
 
         clicked => {
-            root.change_haut();
+            root.change_bottom();
         }
     }
 
-    bas_droit := BoutonSkip{
+    bottom_right := SkipButton{
         x: 590px;
         y: 300px;
         
         clicked => {
-            root.change_bas();
+            root.change_bottom();
         }
     }
 
-    bas_gauche := BoutonSkip{
+    bottom_left := SkipButton{
         x: 110px;
         y: 300px;
         transform-rotation: 180deg;
 
         clicked => {
-            root.change_bas();
+            root.change_bottom();
         }
     }
 
