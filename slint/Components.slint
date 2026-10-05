@@ -153,9 +153,7 @@ export component ChipsList inherits VerticalLayout {
     
     FlexboxLayout {
         spacing: 10px;
-
-        width: 400px;
-        height: 100px;
+        alignment: center;
 
         for opt[i] in root.options : Chip {
             text: opt.value;

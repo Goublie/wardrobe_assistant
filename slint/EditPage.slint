@@ -30,48 +30,65 @@ export component EditPage inherits Rectangle {
     if (root.edition_mode) : 
     edition := Rectangle {
 
-        VerticalLayout {
-            x: 40px;
-            y: 50px;
-
-            width: 200px;
-            height: 200px;
+        HorizontalLayout {
+            x: 0px;
+            y: 20px;
             
-            spacing: 40px;
+            padding: 20px;
+            spacing: 20px;
 
-            classe := CarouselButton {
-                title: "Type de vêtement";
-                values: Possibilities.GarmentTypes;
-                current_index <=> current_garment.type_index;
-            }
-            saison := ChipsList{
-                title: "Saisons";
-                options: Possibilities.Seasons;
-                states <=> current_garment.active_seasons;
-            }
-        }
-
-        VerticalLayout {
-            x: 560px;
-            y: 50px;
-
-            width: 200px;
-            height: 200px;
+            width: 100%;
+            height: 100%;
             
-            spacing: 40px;
 
-            couleurs := ChipsList {
-                title : "Couleur";
-                options: Possibilities.Colors;
-                states <=> current_garment.active_colors;
+            gauche := VerticalLayout {
+                horizontal-stretch: 1;
+                y: 50px;
+    
+                height: 200px;
+                
+                spacing: 40px;
+    
+                classe := CarouselButton {
+                    title: "Type de vêtement";
+                    values: Possibilities.GarmentTypes;
+                    current_index <=> current_garment.type_index;
+                }
+                saison := ChipsList{
+                    title: "Saisons";
+                    options: Possibilities.Seasons;
+                    states <=> current_garment.active_seasons;
+                }
             }
-            style := ChipsList{
-                title:"Style";
-                options: Possibilities.Styles;    
-                states <=> current_garment.active_styles;
+            
+            Image {
+                width: image_width * zoom;
+                height: image_height * zoom;
+                source : garments_list[current_index].image;
             }
+    
+            droite := VerticalLayout {
+                horizontal-stretch: 1;
+                y: 50px;
+    
+                height: 200px;
+                
+                spacing: 40px;
+    
+                couleurs := ChipsList {
+                    title : "Couleur";
+                    options: Possibilities.Colors;
+                    states <=> current_garment.active_colors;
+                }
+                style := ChipsList{
+                    title:"Style";
+                    options: Possibilities.Styles;    
+                    states <=> current_garment.active_styles;
+                }
+            }
+
         }
-
+        
         save := Button {
             x: 550px;
             y: 400px;
@@ -84,11 +101,6 @@ export component EditPage inherits Rectangle {
         }
 
 
-        Image {
-            width: image_width * zoom;
-            height: image_height * zoom;
-            source : garments_list[current_index].image;
-        }
     }
 
     ///////////////
