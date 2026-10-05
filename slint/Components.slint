@@ -18,8 +18,8 @@ export component Button inherits Rectangle {
         text: root.text;
         color: Style.color3;
 
-        font-size: 22px;
-        font-weight: 800;
+        font-size: Style.text_size;
+        font-weight: Style.bold;
         horizontal-alignment: center;
         vertical-alignment: center;
     }
@@ -44,8 +44,8 @@ export component CarouselButton{
         Text {
             text: root.title;
             color: Style.color3;
-            font-size: 20px;
-            font-weight: 700;
+            font-size: Style.subtitle_size;
+            font-weight: Style.bold;
             horizontal-alignment: center;
         }
 
@@ -126,6 +126,7 @@ export component Chip inherits Rectangle {
     label := Text { 
         text: root.text; 
         color: Style.color3; 
+        font-size: Style.text_size;
         horizontal-alignment: center;
         vertical-alignment: center;
     }
@@ -148,7 +149,9 @@ export component ChipsList inherits VerticalLayout {
 
     Text {
         text: root.title;
-        font-weight: 700;
+        font-size: Style.subtitle_size;
+        font-weight: Style.bold;
+        color: Style.color3;
     }
     
     FlexboxLayout {
