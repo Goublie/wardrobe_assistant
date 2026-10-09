@@ -130,7 +130,7 @@ export component EditPage inherits Rectangle {
                     }
                     
                     //Dynamic positionning
-                    x: image_width/2 + (i - root.current_index) * (image_width + Style.spacing_l); 
+                    x: parent.width/2 - image_width/2 + (i - root.current_index) * (image_width + Style.spacing_m/2); 
                     animate x { duration: Style.anim_duration; easing: ease-in-out; }
 
                     TouchArea {
@@ -148,7 +148,9 @@ export component EditPage inherits Rectangle {
             transform-rotation: 180deg;
 
             clicked => {
-                root.current_index -= 1
+                if (root.current_index > 0) {
+                    root.current_index -= 1;
+                }
             }
         }
 
@@ -156,7 +158,9 @@ export component EditPage inherits Rectangle {
             x: root.width/2 + root.mid_appart;
 
             clicked => {
+                if (root.current_index < root.garments_list.length -1) {
                 root.current_index += 1;
+                }
             }
         }
     }
