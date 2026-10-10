@@ -17,13 +17,15 @@ export component App inherits Window{
     //SHARED PROPERTIES
     in property <image> top_image;
     in property <image> bottom_image;
-    
+    in property <image> middle_image;
+
     in property <[GarmentUI]> garments_list;
     in property <GarmentUI> current_garment;
 
     //CALL BACK
     callback change_bottom();
     callback change_top();
+    callback change_middle();
 
     callback save_clic(index: int, garment: GarmentUI);
 
@@ -40,9 +42,11 @@ export component App inherits Window{
     if (root.screen == Screen.dressing) : DressingPage{
         change_bottom  => { root.change_bottom()  }
         change_top => { root.change_top() }
+        change_middle => { root.change_middle() }
 
         bottom_image: root.bottom_image;
         top_image: root.top_image;
+        middle_image: root.middle_image;
 
         home_clic => {
             root.screen = Screen.home;

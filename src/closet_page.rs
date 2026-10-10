@@ -32,4 +32,18 @@ pub fn init_closet(clothes: Vec<Garment>, app: &App){
     
         real_app.set_bottom_image(image);
     });
+
+    let list_for_closure = clothes.clone();
+
+    let app_weak = app.as_weak();
+
+    app.on_change_middle(move || {
+        let real_app = app_weak.unwrap();
+    
+        let index = random_range(0..list_for_closure.len());
+        let image= list_for_closure[index].image.clone();
+    
+        real_app.set_middle_image(image);
+    });
+
 }
