@@ -5,7 +5,7 @@ export component Button inherits Rectangle {
     in-out property <string> text: "DRESS ME";
     callback clicked;
     
-    width: 220px;
+    width: Math.max(150px, label.preferred-width + 80px);
     height: 60px;
     
     border-radius: self.height / 2; 
@@ -14,12 +14,12 @@ export component Button inherits Rectangle {
     background: touch.pressed ? Style.color1.darker(0.1) : Style.color1;
     border-color: Style.color2;
 
-    Text {
+    label :=Text {
         text: root.text;
         color: Style.color3;
 
-        font-size: 22px;
-        font-weight: 800;
+        font-size: Style.text_size;
+        font-weight: Style.bold;
         horizontal-alignment: center;
         vertical-alignment: center;
     }
@@ -40,17 +40,21 @@ export component CarouselButton{
     VerticalLayout {
         spacing: 8px;
 
+        alignment: center;
+        
         //LE TITRE
         Text {
             text: root.title;
             color: Style.color3;
-            font-size: 20px;
-            font-weight: 700;
+            font-size: Style.subtitle_size;
+            font-weight: Style.bold;
             horizontal-alignment: center;
         }
 
         Button {
             text: values[root.current_index];
+            width : 200px;
+            x: 0.5 * (parent.width - self.width);
 
             clicked => {
                 root.current_index +=1 ;
@@ -74,26 +78,27 @@ export component CarouselButton{
 }
 
 export component SkipButton inherits Rectangle {
-    in property <float> eq_radius : 120;
+    in property <length> eq_radius : 120px;
+    in property <float> zoom: 1;
     callback clicked;
 
     in property <bool> live: true;
 
-    width : eq_radius * 1px;
-    height: eq_radius * 1px;
+    width : eq_radius * zoom;
+    height: eq_radius * zoom;
     background: touch.pressed? Style.color1.darker(0.1) : Style.color1;
 
-    border-radius: eq_radius / 2 *1px; //Transformation in a circle
+    border-radius: eq_radius * zoom / 2; //Transformation in a circle
     border-color: Style.color2;
     border-width: 4px;
 
     //Arrows
     Path {
-        width: 3500000px;
-        height: 67px;
+        width: zoom * 3500000px;
+        height: zoom * 67px;
         commands: "M6.00012 6.00012L41.0001 36.0001L6.00012 73.0001";
         stroke: Style.color3;
-        stroke-width: 12px;
+        stroke-width: zoom * 12px;
         stroke-line-cap: round;
         stroke-line-join: round;
     }
@@ -126,6 +131,7 @@ export component Chip inherits Rectangle {
     label := Text { 
         text: root.text; 
         color: Style.color3; 
+        font-size: Style.text_size;
         horizontal-alignment: center;
         vertical-alignment: center;
     }
@@ -148,14 +154,14 @@ export component ChipsList inherits VerticalLayout {
 
     Text {
         text: root.title;
-        font-weight: 700;
+        font-size: Style.subtitle_size;
+        font-weight: Style.bold;
+        color: Style.color3;
     }
     
     FlexboxLayout {
         spacing: 10px;
-
-        width: 400px;
-        height: 100px;
+        alignment: center;
 
         for opt[i] in root.options : Chip {
             text: opt.value;

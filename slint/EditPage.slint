@@ -11,6 +11,15 @@ export component EditPage inherits Rectangle {
     width: Style.WIDTH;
     height: Style.HEIGHT;
 
+    in property<length> image_width : 200px;
+    in property <length> image_height : image_width * Style.image_ratio;
+    in property <float> zoom : 1.2;
+
+    in property <length> mid_appart: 200px;
+    in property <length> footer_height : 60px;
+    in property <length> content_width : root.width - 2*Style.spacing_m;
+    in property <length> content_height : root.height - footer_height - (Style.spacing_m * 2) - 2*Style.spacing_m;
+
     in property <[GarmentUI]> garments_list ;
     in-out property <int> current_index: 0;
     in-out property <GarmentUI> current_garment;
@@ -24,66 +33,72 @@ export component EditPage inherits Rectangle {
     // EDITION //
     /////////////
     if (root.edition_mode) : 
-    edition := Rectangle {
-
-        VerticalLayout {
-            x: 40px;
-            y: 50px;
-
-            width: 200px;
-            height: 200px;
+    edition_container := Rectangle{
+        y: Style.spacing_l;
+        width : root.content_width;
+        height: root.content_height;
+        GridLayout {
+            spacing-horizontal:Style.spacing_m;
             
-            spacing: 40px;
+            in property <length> resting_space : (self.width - image_width*zoom - 2*self.spacing-horizontal) / 2 ;
+
+            img := Image {
+                row: 0;
+                col : 1;
+                rowspan: 2;
+                                
+                width: root.image_width * zoom;
+                height: root.image_height * zoom;
+                source : garments_list[current_index].image;
+            }
+
+            colors_container := Rectangle {
+                row: 0;
+                col : 2;
+
+                width: resting_space;
+                
+                couleurs := ChipsList {
+                    title : "Couleur";
+                    options: Possibilities.Colors;
+                    states <=> current_garment.active_colors;
+                }
+            }
 
             classe := CarouselButton {
+                width: resting_space;
+                row: 0;
+                col : 0;
+                
                 title: "Type de vêtement";
                 values: Possibilities.GarmentTypes;
                 current_index <=> current_garment.type_index;
+                
             }
-            saison := ChipsList{
-                title: "Saisons";
-                options: Possibilities.Seasons;
-                states <=> current_garment.active_seasons;
-            }
-        }
-
-        VerticalLayout {
-            x: 560px;
-            y: 50px;
-
-            width: 200px;
-            height: 200px;
             
-            spacing: 40px;
+            seasons_container := Rectangle {
+                row: 1;
+                col : 0;
 
-            couleurs := ChipsList {
-                title : "Couleur";
-                options: Possibilities.Colors;
-                states <=> current_garment.active_colors;
+                ChipsList{
+                    title: "Saisons";
+                    options: Possibilities.Seasons;
+                    states <=> current_garment.active_seasons;
+                    
+                }
             }
-            style := ChipsList{
-                title:"Style";
-                options: Possibilities.Styles;    
-                states <=> current_garment.active_styles;
+
+            style_container := Rectangle {
+                row: 1;
+                col : 2;
+
+                ChipsList{       
+                    title:"Style";
+                    options: Possibilities.Styles;    
+                    states <=> current_garment.active_styles;
+                }
             }
-        }
 
-        save := Button {
-            x: 550px;
-            y: 400px;
-            
-            text: "Valider";
-
-            clicked => {
-                root.save_clic(root.current_index, root.current_garment);
-            }
-        }
-
-
-        Image {
-            width: 260px;
-            height: 200px;
-            source : garments_list[current_index].image;
         }
     }
 
@@ -91,70 +106,92 @@ export component EditPage inherits Rectangle {
     //  CAROUSEL //
     ///////////////
     if (!root.edition_mode) : 
-    conteneur := Rectangle {
-        caroussel := Rectangle{
-            height:250px;
+    carousel_container := Rectangle {
+        y: Style.spacing_l;
+        width : root.content_width;
+        height: root.content_height ;
 
-            y : 50px;
+        carousel := Rectangle{
+            height:image_height;
+            width: 100%;
+            x:0px;
 
             opacity: root.edition_mode? 0.0 : 1.0;
         
-            for garment[i] in root.garments_list : Rectangle {
-                Image {
-                    height: 260px;
-                    width: 200px;
-                    source: garment.image;
-                }
-                
-                // Positionnement dynamique
-                x: 280px + (i - root.current_index) * 260px; 
-                y: 30px;
-                animate x { duration: 350ms; easing: ease-in-out; }
+            for garment[i] in root.garments_list : 
+                Rectangle {
+                    height: image_height;
+                    width: image_width;
 
-                TouchArea {
-                    clicked => {
-                        if (i == root.current_index) {
-                            root.current_garment = garments_list[current_index];
-                            root.open_edition();
-                            root.edition_mode = true;
-                        } else {
-                            root.current_index = i;
-                            root.current_garment = garments_list[current_index];
-                            root.open_edition();
-                            root.edition_mode = true;
+                    Image {
+                        width: 100%;
+                        height: 100%;
+                        source: garment.image;
+                    }
+                    
+                    //Dynamic positionning
+                    x: parent.width/2 - image_width/2 + (i - root.current_index) * (image_width + Style.spacing_m/2); 
+                    animate x { duration: Style.anim_duration; easing: ease-in-out; }
+
+                    TouchArea {
+                        clicked => {
+                                root.current_index = i;
+                                root.current_garment = garments_list[root.current_index];
+                                root.open_edition();
+                                root.edition_mode = true;
                         }
                     }
                 }
-            }
 
         SkipButton {
-            x: 40px;
+            x: root.width/2 - root.mid_appart - self.width;
             transform-rotation: 180deg;
 
             clicked => {
-                root.current_index -= 1
+                if (root.current_index > 0) {
+                    root.current_index -= 1;
+                }
             }
         }
 
         SkipButton {
+            x: root.width/2 + root.mid_appart;
 
-            x: 650px;
             clicked => {
+                if (root.current_index < root.garments_list.length -1) {
                 root.current_index += 1;
+                }
             }
         }
     }
     }
 
-    //Home button always visible
-    home_btn := Button {
-        x: 10px;
-        y: 400px;
+    footer := Rectangle{
+        y: root.height - root.footer_height - Style.spacing_m;
+        width: root.content_width;
+        height: root.footer_height;
 
-        text: "Accueil";
+        //Home button always visible
+        home_btn := Button {
+            x: Style.spacing_m;
+            
+            text: "Accueil";
+            
+            clicked => {
+                home_clic();
+            }
+        }
 
-        clicked => {
-            home_clic();
+        if (edition_mode) :
+        save := Button {
+            x: parent.width - self.width - Style.spacing_m;
+            
+            text: "Valider";
+
+            clicked => {
+                root.save_clic(root.current_index, root.current_garment);
+                edition_mode = !edition_mode;
+            }
         }
     }
 }

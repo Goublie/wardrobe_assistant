@@ -6,70 +6,159 @@ export component DressingPage inherits Rectangle {
     height: Style.HEIGHT;
 
     callback home_clic();
-
+    
+    in property <length> image_width : 130px;
+    in property <length> image_height : image_width * Style.image_ratio;
+    in property <float> zoom : 3/4;
+    
     background: Style.background;
     
-    home_button := Button {
-        x: 560px;
-        y: 400px;
+    in property <length> btn_size: 120px;
 
+    in property <image> top_image;
+    in property <image> middle_image;
+    in property <image> bottom_image;
+
+    callback change_top();
+    callback change_middle();
+    callback change_bottom();
+
+    content-container := Rectangle {
+        width: 50%;
+        height: 2*image_height + image_width/Style.image_ratio;
+        
+        GridLayout {
+            spacing-horizontal:Style.spacing_s;            
+            
+            top_left := Rectangle{
+                row:0;
+                col:0;
+                
+                SkipButton{
+                    transform-rotation: 180deg;
+                    
+                    clicked => {
+                        root.change_top();
+                    }
+                }
+            }
+
+            top := Rectangle{
+                row:0;
+                col:1;
+
+                width: image_width;
+                height: image_height;
+                Image {
+                    width: image_width;
+                    height: image_height;
+                    
+                    source: root.top_image;
+                }
+            }
+            
+            top_right := Rectangle{
+                row:0;
+                col:2;
+                
+                SkipButton{
+                    
+                    clicked => {
+                        root.change_top();
+                    }
+                }
+            }
+            
+            
+            middle_left := Rectangle{
+                row:1;
+                col:0;
+                
+                SkipButton{
+                    transform-rotation: 180deg;
+                    
+                    clicked => {
+                        root.change_middle();
+                    }
+                }
+            }
+            
+            pant := Rectangle {
+                row:1;
+                col:1;
+                
+                width: image_width;
+                height: image_height;
+                Image { 
+                    width: image_width; 
+                    height: image_height;
+                    
+                    source: root.middle_image;
+                }
+            }
+            
+            middle_right := Rectangle{
+                row:1;
+                col:2;
+
+                SkipButton{
+                    
+                    clicked => {
+                        root.change_middle();
+                    }
+                }
+            }
+            
+            
+            bottom_left := Rectangle{
+                row:2;
+                col:0;
+                
+                SkipButton{
+                    transform-rotation: 180deg;
+                    zoom : root.zoom;
+                    
+                    clicked => {
+                        root.change_bottom();
+                    }
+                }
+            }
+            
+            shoes := Rectangle{
+                row:2;
+                col:1;
+                
+                width: image_width;
+                height: image_width / Style.image_ratio;
+                Image {
+                    width: image_width;
+                    height: image_width / Style.image_ratio;
+                    
+                    source: root.bottom_image;
+                }
+            }
+            
+            bottom_right := Rectangle{
+                row:2;
+                col:2;
+                
+                SkipButton{
+                    zoom: root.zoom;
+                    
+                    clicked => {
+                        root.change_bottom();
+                    }
+                }
+            }
+        } 
+    }
+    
+    home_button := Button {
+        x: root.width - self.width - Style.spacing_m;
+        y: root.height - self.height - Style.spacing_m;
+    
         TouchArea {
             clicked => {root.home_clic();}
         }
     }
-
-    in property <image> top_image;
-    in property <image> bottom_image;
-
-    callback change_top();
-    callback change_bottom();
-
-    Image {
-        x: 300px; y: 40px; width: 200px; height: 180px;
-        source: root.top_image;
-    }
-
-    Image {
-        x: 300px; y: 260px; width: 200px; height: 180px;
-        source: root.bottom_image;
-    }
-
-    top_right := SkipButton{
-        x: 590px;
-        y: 75px;
-        
-        clicked => {
-            root.change_top();
-        }
-    }
-
-    top_left := SkipButton{
-        x: 110px;
-        y: 75px;
-        transform-rotation: 180deg;
-
-        clicked => {
-            root.change_bottom();
-        }
-    }
-
-    bottom_right := SkipButton{
-        x: 590px;
-        y: 300px;
-        
-        clicked => {
-            root.change_bottom();
-        }
-    }
-
-    bottom_left := SkipButton{
-        x: 110px;
-        y: 300px;
-        transform-rotation: 180deg;
-
-        clicked => {
-            root.change_bottom();
-        }
-    }
-
 }
