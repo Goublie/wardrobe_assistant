@@ -9,6 +9,8 @@ export component HomePage inherits Rectangle {
     callback edit_clic();
     callback wash_clic();
     
+    in property <length> button_alignement : 560px;
+
     background: Style.background;
 
     Text {
@@ -19,7 +21,7 @@ export component HomePage inherits Rectangle {
     }
 
     Button {
-        x: 560px;
+        x: button_alignement;
         y: 100px;
         text: "LAVER !";
 
@@ -29,7 +31,7 @@ export component HomePage inherits Rectangle {
     }
 
     Button {
-        x: 560px;
+        x: button_alignement;
         y: 200px;
         text: "MODIFIER MON DRESSING !";
 
@@ -39,7 +41,7 @@ export component HomePage inherits Rectangle {
     }
 
     Button {
-        x: 560px;
+        x: button_alignement;
         y: 400px;
         text: "SLAY !";
 
