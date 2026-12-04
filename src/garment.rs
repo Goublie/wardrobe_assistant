@@ -1,8 +1,7 @@
 use crate::GarmentUI;
 
-use serde_derive::Deserialize;
+use serde::{Serialize, Deserialize};
 use std::path::PathBuf;
-use serde::Serialize;
 use slint::*;
 use strum::*;
 
