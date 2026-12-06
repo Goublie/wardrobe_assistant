@@ -1,0 +1,17 @@
+[Unit]
+Description= Ward robe manager written in rust.
+After=systemd-user-sessions.service
+
+[Service]
+User=dressing_helper
+SupplementaryGroups=video render input
+CacheDirectory=dressing_helper
+Environment=XDG_CACHE_HOME=/var/cache/dressing_helper
+StateDirectory=dressing_helper
+ExecStart=/usr/local/bin/dressing_helper
+EnvironmentFile=/etc/default/dressing_helper/.env
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
