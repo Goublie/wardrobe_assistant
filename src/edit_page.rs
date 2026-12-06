@@ -1,15 +1,15 @@
 use crate::garment::{Garment, Color, Season, Style, GarmentType, GarmentAsTxt};
 use crate::{App, GarmentUI, Choice, Possibilities};
 use crate::storage::write_closet;
-use crate::PATH;
 
 use slint::{ModelRc, VecModel, SharedString, Model, ComponentHandle};
 use std::path::PathBuf;
 use strum::*;
 
 
-pub fn init_edit(clothes: Vec<Garment> ,app: &App){
-    
+pub fn init_edit(clothes: Vec<Garment> ,app: &App, db_path: PathBuf){
+    let db_path = db_path.clone();
+
     let clothes_ui : Vec<GarmentUI> = clothes.iter()
     .map(|v| v.into())
     .collect();
@@ -39,10 +39,9 @@ pub fn init_edit(clothes: Vec<Garment> ,app: &App){
 
         real_app.get_garments_list().set_row_data(index as usize, modified_garment);
 
-        let path = PathBuf::from(PATH);
         let txt_clothes : Vec<GarmentAsTxt> = real_app.get_garments_list().iter().map(|g| GarmentAsTxt::from(&g)).collect();
 
-        write_closet(path,txt_clothes);
+        write_closet(&db_path,txt_clothes);
     });
 }
 

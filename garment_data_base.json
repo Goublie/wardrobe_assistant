@@ -1,6 +1,6 @@
 [
   {
-    "image_path": "./vetements/test.jpeg",
+    "image_name": "test.jpeg",
     "garment_type": "complet",
     "colors": [
       "bleu",
@@ -18,10 +18,11 @@
     ]
   },
   {
-    "image_path": "./vetements/test2.jpeg",
+    "image_name": "test2.jpeg",
     "garment_type": "bas",
     "colors": [
       "bleu",
+      "orange",
       "rouge"
     ],
     "seasons": [
@@ -32,7 +33,7 @@
     ]
   },
   {
-    "image_path": "./vetements/test3.jpeg",
+    "image_name": "test3.jpeg",
     "garment_type": "chaussures",
     "colors": [
       "bleu",
@@ -46,7 +47,7 @@
     ]
   },
   {
-    "image_path": "./vetements/test4.jpeg",
+    "image_name": "test4.jpeg",
     "garment_type": "bas",
     "colors": [
       "bleu",

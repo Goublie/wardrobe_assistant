@@ -36,7 +36,7 @@ pub struct Attributes{
 //Garment with the path of the image
 #[derive(Deserialize, Debug, Clone, serde::Serialize)]
 pub struct GarmentAsTxt{
-    pub image_path      : PathBuf,
+    pub image_name      : String,
     
     #[serde(flatten)] //needs to be flatten for json
     pub attributes       : Attributes
@@ -53,22 +53,22 @@ impl From<&Garment> for GarmentUI{
     fn from(g: &Garment) -> Self {
         GarmentUI {
             image           : g.image.clone(),
-            type_index : g.attributes.garment_type as i32,
-            active_colors : { 
+            type_index      : g.attributes.garment_type as i32,
+            active_colors   : { 
                 let colors : Vec<bool> = Color::iter().map(|c| 
                     g.attributes.colors.contains(&c)
                 ).collect();
 
                 ModelRc::new(VecModel::from(colors))
             },
-            active_seasons : { 
+            active_seasons  : { 
                 let seasons : Vec<bool> = Season::iter()
                     .map(|s| g.attributes.seasons.contains(&s))
                 .collect();
 
                 ModelRc::new(VecModel::from(seasons))
             },
-            active_styles : {
+            active_styles   : {
                 let styles : Vec<bool> = Style::iter()
                 .map(|st| g.attributes.styles.contains(&st))
                 .collect();
@@ -82,6 +82,7 @@ impl From<&Garment> for GarmentUI{
 impl From<&GarmentUI> for GarmentAsTxt {
     fn from(g : &GarmentUI) -> Self {
         let image_path = g.image.path().unwrap().to_path_buf();
+        let image_name: String = image_path.file_name().unwrap().to_str().unwrap().to_string();
 
         let mut temp_colors : Vec<Color> = vec![];
 
@@ -121,16 +122,17 @@ impl From<&GarmentUI> for GarmentAsTxt {
         };
 
         GarmentAsTxt {
-            image_path      : image_path,
+            image_name      : image_name,
             attributes      : temp_attributes
         }
     }
 }
 
-impl From<&GarmentAsTxt> for Garment {
-    fn from(g: &GarmentAsTxt) -> Self {
+impl Garment {
+    pub fn from_txt (g: &GarmentAsTxt, image_directory: &PathBuf) -> Self {
+        let image_path = image_directory.join(&g.image_name);
         Garment { 
-            image       : Image::load_from_path(g.image_path.as_path()).unwrap(), 
+            image       : Image::load_from_path(image_path.as_path()).unwrap(), 
             attributes   : g.attributes.clone()
         }
     }
